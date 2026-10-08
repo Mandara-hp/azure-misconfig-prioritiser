@@ -1,0 +1,8 @@
+rule_id,tool,tool_config,recommendation,policy_id,in_assigned_initiative,effect,severity,covered,note
+9.3.8,defender_free,MCSB 57.60.0 default assignment,Storage account public access should be disallowed,4fa4b6c0-31ca-4c0d-b10d-24b96f62a751,yes,audit,Medium,yes,
+9.3.2.2,defender_free,MCSB 57.60.0 default assignment,Storage accounts should disable public network access,b2982f36-99f2-4db5-8eff-283140c09693,no,,Medium,no,"Recommendation exists in catalogue; CIS-listed policy not in default MCSB assignment"
+9.3.1.3,defender_free,MCSB 57.60.0 default assignment,Storage accounts should prevent shared key access,8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54,yes,Audit (policy default),Medium,yes,
+9.3.4,defender_free,MCSB 57.60.0 default assignment,Secure transfer to storage accounts should be enabled,404c3081-a854-4457-ae30-26a93ef643f9,yes,Audit,High,yes,
+9.3.6,defender_free,MCSB 57.60.0 default assignment,Storage accounts should have the specified minimum TLS version,fe83a0eb-a853-422d-aac2-1bffd182c5d0,no,,Medium,no,"Recommendation exists in catalogue; CIS-listed policy not in default MCSB assignment"
+9.3.7,defender_free,MCSB 57.60.0 default assignment,,92a89a79-6c52-4a7e-a03f-61306fc49312,no,,,no,"No Defender recommendation in catalogue for CIS-listed policy"
+9.2.1,defender_free,MCSB 57.60.0 default assignment,,,no,,,no,"CIS v6.0.0 lists no Azure Policy; no storage soft-delete recommendation in catalogue"

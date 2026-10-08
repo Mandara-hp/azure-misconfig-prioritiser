@@ -1,0 +1,35 @@
+Defender catalogue mapping | generated (UTC) 2026-10-08 13:35
+Initiative: Microsoft cloud security benchmark | version 57.60.0 | 216 policies
+
+== Per CIS rule (via CIS-listed policy) ==
+9.3.8    policy 4fa4b6c0-31ca-4c0d-b10d-24b96f62a751 | effect: audit | recommendation: Storage account public access should be disallowed [Medium]
+9.3.2.2  policy b2982f36-99f2-4db5-8eff-283140c09693 | effect: NOT IN INITIATIVE | recommendation: Storage accounts should disable public network access [Medium]
+9.3.1.3  policy 8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54 | effect: Audit (policy default) | recommendation: Storage accounts should prevent shared key access [Medium]
+9.3.4    policy 404c3081-a854-4457-ae30-26a93ef643f9 | effect: Audit | recommendation: Secure transfer to storage accounts should be enabled [High]
+9.3.6    policy fe83a0eb-a853-422d-aac2-1bffd182c5d0 | effect: NOT IN INITIATIVE | recommendation: Storage accounts should have the specified minimum TLS version [Medium]
+9.3.7    policy 92a89a79-6c52-4a7e-a03f-61306fc49312 | effect: NOT IN INITIATIVE | recommendation: NO RECOMMENDATION
+9.2.1    CIS lists no Azure Policy -> no traceable Defender recommendation
+
+== All storage-account recommendations in catalogue ==
+in_initiative | effect | severity | recommendation | policy
+YES           | Disabled | Low | Access to storage accounts with firewall and virtual network configurations should be restricted | 34c877ad-507e-4c82-993e-3452a6e0ad3c
+no            | - | Medium | Application Insights components with Private Link enabled should use Bring Your Own Storage accounts for profiler and debugger. | 0c4bd2e8-8872-4f37-a654-03f6f38ddc76
+no            | - | Low | Geo-redundant storage should be enabled for Storage Accounts | bf045164-79ba-4215-8f95-f8048dc1780b
+no policy     | - | High | Microsoft Entra ID should be used when connecting Microsoft Foundry to default storage account | None
+no            | - | Medium | Saved-queries in Azure Monitor should be saved in customer storage account for logs encryption | fa298e57-9444-42ba-bf04-86e8470e32c7
+YES           | Audit | High | Secure transfer to storage accounts should be enabled | 404c3081-a854-4457-ae30-26a93ef643f9
+no            | - | Medium | Storage Accounts should use a virtual network service endpoint | 60d21c4f-21a3-4d94-85f4-b924e6aeeda4
+no            | - | Medium | Storage account encryption scopes should use customer-managed keys to encrypt data at rest | b5ec538c-daa0-4006-8596-35468b9148e8
+no            | - | Low | Storage account encryption scopes should use double encryption for data at rest | bfecdea6-31c4-4045-ad42-71b9dc87247d
+no            | - | Medium | Storage account keys should not be expired | 044985bb-afe1-42cd-8a36-9d5d42424537
+YES           | audit | Medium | Storage account public access should be disallowed | 4fa4b6c0-31ca-4c0d-b10d-24b96f62a751
+YES           | AuditIfNotExists | Medium | Storage account should use a private link connection | 6edd7eda-6dd8-40f7-810d-67160c639cd9
+no            | - | Medium | Storage accounts should allow access from trusted Microsoft services | c9d007d0-c057-4772-b18c-01e546713bcd
+YES           | Audit | Low | Storage accounts should be migrated to new Azure Resource Manager resources | 37e0d2fe-28a5-43d6-a273-67d37d1f5606
+no            | - | Medium | Storage accounts should disable public network access | b2982f36-99f2-4db5-8eff-283140c09693
+no            | - | Low | Storage accounts should have infrastructure encryption | 4733ea7b-a883-42fe-8cac-97454c2a9e4a
+no            | - | Medium | Storage accounts should have the specified minimum TLS version | fe83a0eb-a853-422d-aac2-1bffd182c5d0
+YES           | Audit (policy default) | Medium | Storage accounts should prevent shared key access | 8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54
+YES           | Audit | Medium | Storage accounts should restrict network access using virtual network rules | 2a1a9cdf-e04d-429a-8416-3bfb72a1b26f
+no            | - | Medium | Synapse workspaces with SQL auditing to storage account destination should be configured with 90 days retention or higher | 529ea018-6afc-4ed4-95bd-7c9ee47b00bc
+YES           | Disabled | Low | [Enable if required] Storage accounts should use customer-managed key (CMK) for encryption | 6fac406b-40ca-413b-bf8e-0bf964659c25

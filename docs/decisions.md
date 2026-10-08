@@ -102,3 +102,12 @@ Evidence: Prowler maps both CIS 9.2.1 and 9.2.2 to storage_ensure_soft_delete_is
 Prediction: Prowler reports PASS for stnosoft on 9.2.1 (false negative due to mapping defect, not detection capability). Expected overall: 6 TP, 1 FN, 0 FP, 49 TN on the 56 pairs.
 Secondary observations (code reading, not tested in lab): check does not verify retention days; ignores CIS "account has containers" condition; would produce FP on accounts with blob soft delete on but container soft delete off.
 Follow-up: if confirmed, report upstream to Prowler as a GitHub issue.
+
+## D029 | 2026-10-08 | PRE-REGISTERED PREDICTION (before any Defender reading): Defender free detects 3 of 7
+Evidence: tools/defender_catalogue.py (catalogue and assignment configuration only). In default MCSB v57.60.0 assignment with active effect: 9.3.8 (audit), 9.3.1.3 (Audit, policy default), 9.3.4 (Audit). Recommendations for 9.3.2.2 and 9.3.6 exist in catalogue but their policies are not assigned; 9.3.7 and 9.2.1 have no recommendation.
+Prediction: 3 TP, 4 FN, 0 FP, 49 TN. Falsifiable: if 9.3.2.2/9.3.6 findings appear, the assumption that only assigned policies are evaluated is wrong, and that is itself reported.
+Expected out-of-scope noise: private link recommendation (AuditIfNotExists) on all 8 accounts; virtual network rules recommendation.
+
+## D030 | 2026-10-08 | Strict mapping and detection protocol frozen (evaluation/protocol.md)
+Reason: scoring rules fixed before any results exist; strict same-setting mapping applied identically to all tools; adjacent findings recorded but not credited. Comparator is Defender's default free configuration ("out of the box"); custom policy assignment noted as limitation/future work.
+Ranking evaluation deliberately excluded; to be designed and frozen separately before scoring results.
