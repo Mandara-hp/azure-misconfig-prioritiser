@@ -138,3 +138,17 @@ Change: UP017 (timezone.utc -> UTC alias) in three tools; two long lines in scor
 
 ## D037 | 2026-10-08 | Observation: inconsistent handling of "no file shares" across sibling Prowler checks
 storage_smb_protocol_version_is_latest produced no findings (accounts without file shares skipped), while storage_smb_channel_encryption_with_secure_algorithm FAILed on all 8 accounts, none of which has a file share. Out of scope, not scored; noted as an example of flat-list noise.
+
+## D038 | 2026-10-08 | Scanner reads Azure state via SDK as_dict() wire format with ARM property names
+Reason: azure-mgmt-storage 25.2.0 models are inconsistent for attribute access (StorageAccount values under .properties.<snake_case>; BlobServiceProperties has no .properties attribute; secure transfer is enable_https_traffic_only as attribute but supportsHttpsTrafficOnly on the wire; attribute values are enums). Wire format gives plain bool/str values with the same names as rules.csv, Bicep and register: one naming scheme end to end, robust to SDK attribute changes.
+Verified: SDK as_dict() values for all 8 accounts identical to Azure CLI read-back (Step 19); two independent code paths agree.
+
+## D039 | 2026-10-08 | Rule semantics in src/azprio/rules.py
+- Pass only on an explicit compliant value; unset (None) fails for every rule (generalises D011; each CIS audit requires the value to be returned).
+- 9.3.6 accepts TLS1_2 or TLS1_3 (CIS minimum is 1.2); other values fail.
+- 9.2.1 not applicable to accounts with no blob containers (CIS audit scope); requires blob soft delete enabled AND retention days set; reads deleteRetentionPolicy, never containerDeleteRetentionPolicy.
+Verification: 21 offline unit tests (tests/test_rules.py), including a guard that code rule IDs equal frozen rules.csv active IDs and an explicit test that container soft delete does not affect 9.2.1 (inverse of the Prowler defect, D031).
+
+## D040 | 2026-10-08 | PRE-REGISTERED PREDICTION (before any project-tool scan): azprio detects 7 of 7
+Prediction: TP=7, FP=0, FN=0, TN=49 on the 56 pairs.
+Circularity caveat (stated before the scan): the same author designed the lab and the scanner, so full detection is expected by construction and is weak evidence on its own. Mitigations: ground truth verified by an independent tool (Azure CLI, D020); both comparators run against the identical lab and frozen protocol; the project's claimed contribution is risk prioritisation, evaluated separately, not detection.
