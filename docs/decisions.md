@@ -172,3 +172,10 @@ Known limitation (stated before any ranking result): a naive defect-count ranker
 ## D046 | 2026-10-08 | Ranking-set register and dominance pairs generated; ranking accounts in separate template
 Generated: register_ranking.csv (3 accounts x 7 rules = 21 rows, 6 seeded); dominance_pairs.csv (6 pairs; no pairs between combined accounts, which are incomparable).
 Template: lab/ranking.bicep, separate from frozen main.bicep; compliant baseline duplicated deliberately (main.bicep frozen at groundtruth-v1). Extra tag set=ranking. Deployed into the same resource group in Incremental mode (never Complete), so v1 accounts are untouched.
+
+## D047 | 2026-10-08 | Ranking set deployed and verified; v1 re-verified; ground truth v2 frozen
+Deployment lab-ranking-v1 (Incremental; what-if showed 9 create, 8 ignore, 0 modify/delete).
+Verifier generalised (register path and label arguments; extra accounts in the resource group reported as INFO; expected network ACL derived from register).
+Results: ranking set 21/21, 0 problems; v1 re-check 56/56, 0 problems (only difference from original report: one INFO line naming the 3 new accounts).
+Evidence preserved: original v1 report kept unchanged; re-check saved separately as 2026-10-08_lab-v1-recheck-after-ranking_verification.txt.
+Tag groundtruth-v2: ranking set (accounts_ranking.csv, register_ranking.csv, dominance_pairs.csv, ranking.bicep) frozen before any ranking score exists. groundtruth-v1 unchanged.
