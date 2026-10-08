@@ -1,0 +1,7 @@
+rule_id,dominant,dominated,dominant_defects,dominated_defects
+9.3.1.3,stpubkey,stsharedkey,9.3.1.3;9.3.2.2,9.3.1.3
+9.3.2.2,stpubanon,stpubnet,9.3.2.2;9.3.8,9.3.2.2
+9.3.2.2,stpubhttp,stpubnet,9.3.2.2;9.3.4,9.3.2.2
+9.3.2.2,stpubkey,stpubnet,9.3.1.3;9.3.2.2,9.3.2.2
+9.3.4,stpubhttp,stnohttps,9.3.2.2;9.3.4,9.3.4
+9.3.8,stpubanon,stanon,9.3.2.2;9.3.8,9.3.8

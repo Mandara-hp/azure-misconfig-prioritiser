@@ -159,3 +159,16 @@ Interpretation limits: circularity caveat (D040) applies; zero out-of-scope find
 
 ## D042 | 2026-10-08 | Data minimisation in collector (src/azprio/collect.py)
 Only whitelisted fields stored (6 rule settings, networkAcls.defaultAction, blob/container soft-delete policies, container count). Raw SDK payload contains endpoint URLs and resource IDs embedding the subscription ID; these are never written. Verified: 0 subscription-ID occurrences across all four output files. Subscription ID passed as argument only.
+
+## D044 | 2026-10-08 | Ranking evaluation design
+Adopted: dominance concordance (primary), effort-to-priority-set (secondary), external rubric (sensitivity). Active exploit attempts excluded: not described in approved ethics application; scope change would require amendment.
+Also decided: no Defender CSPM trial (cost, 30-day clock, set-up time; future work); storage remains the evaluated core, IAM/network decided after ranking works.
+
+## D045 | 2026-10-08 | Combined-defect accounts for ranking (separate from v1 detection set)
+Accounts: stpubanon (9.3.2.2+9.3.8), stpubkey (9.3.2.2+9.3.1.3), stpubhttp (9.3.2.2+9.3.4). Within approved scope (storage, own subscription, no data; combined case was in the original design).
+Dominance pairs derived mechanically (tools/make_register_ranking.py): same rule, strict superset of account defects. Assumption: monotonicity (adding a weakness never lowers risk of existing findings).
+Known limitation (stated before any ranking result): a naive defect-count ranker also satisfies dominance; concordance demonstrates context-awareness, not overall ranking quality. A defect-count baseline will be reported alongside.
+
+## D046 | 2026-10-08 | Ranking-set register and dominance pairs generated; ranking accounts in separate template
+Generated: register_ranking.csv (3 accounts x 7 rules = 21 rows, 6 seeded); dominance_pairs.csv (6 pairs; no pairs between combined accounts, which are incomparable).
+Template: lab/ranking.bicep, separate from frozen main.bicep; compliant baseline duplicated deliberately (main.bicep frozen at groundtruth-v1). Extra tag set=ranking. Deployed into the same resource group in Incremental mode (never Complete), so v1 accounts are untouched.

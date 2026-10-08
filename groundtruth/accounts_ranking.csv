@@ -1,0 +1,4 @@
+account,seeded_rules,purpose
+stpubanon,9.3.2.2;9.3.8,anonymous blob access allowed on an internet-reachable account
+stpubkey,9.3.2.2;9.3.1.3,shared key access allowed on an internet-reachable account
+stpubhttp,9.3.2.2;9.3.4,HTTP allowed on an internet-reachable account
