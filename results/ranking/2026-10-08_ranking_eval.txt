@@ -1,0 +1,34 @@
+Ranking evaluation | protocol ranking-protocol-v1 | generated (UTC) 2026-10-08 16:46
+Inputs: 20261008T164327Z_azprio_normalized.csv, 20261008T164327Z_azprio_snapshot.json, 20261008T164334Z_prowler_normalized.csv
+Priority set P (7): [('stpubanon', '9.3.2.2'), ('stpubanon', '9.3.8'), ('stpubhttp', '9.3.2.2'), ('stpubhttp', '9.3.4'), ('stpubkey', '9.3.1.3'), ('stpubkey', '9.3.2.2'), ('stpubnet', '9.3.2.2')]
+
+azprio                 list= 13  concordance=1.000  effort=9.00  coverage=7/7 (complete)
+    9.3.1.3  stpubkey > stsharedkey: 12.0 vs 6.0 -> 1.0
+    9.3.2.2  stpubanon > stpubnet: 8.0 vs 4.0 -> 1.0
+    9.3.2.2  stpubhttp > stpubnet: 8.0 vs 4.0 -> 1.0
+    9.3.2.2  stpubkey > stpubnet: 8.0 vs 4.0 -> 1.0
+    9.3.4    stpubhttp > stnohttps: 4.0 vs 2.0 -> 1.0
+    9.3.8    stpubanon > stanon: 12.0 vs 6.0 -> 1.0
+baseline_defect_count  list= 13  concordance=1.000  effort=10.00  coverage=7/7 (complete)
+    9.3.1.3  stpubkey > stsharedkey: 2.0 vs 1.0 -> 1.0
+    9.3.2.2  stpubanon > stpubnet: 2.0 vs 1.0 -> 1.0
+    9.3.2.2  stpubhttp > stpubnet: 2.0 vs 1.0 -> 1.0
+    9.3.2.2  stpubkey > stpubnet: 2.0 vs 1.0 -> 1.0
+    9.3.4    stpubhttp > stnohttps: 2.0 vs 1.0 -> 1.0
+    9.3.8    stpubanon > stanon: 2.0 vs 1.0 -> 1.0
+baseline_flat          list= 13  concordance=0.500  effort=12.25  coverage=7/7 (complete)
+    9.3.1.3  stpubkey > stsharedkey: 1.0 vs 1.0 -> 0.5
+    9.3.2.2  stpubanon > stpubnet: 1.0 vs 1.0 -> 0.5
+    9.3.2.2  stpubhttp > stpubnet: 1.0 vs 1.0 -> 0.5
+    9.3.2.2  stpubkey > stpubnet: 1.0 vs 1.0 -> 0.5
+    9.3.4    stpubhttp > stnohttps: 1.0 vs 1.0 -> 0.5
+    9.3.8    stpubanon > stanon: 1.0 vs 1.0 -> 0.5
+prowler                list=104  concordance=0.500  effort=23.62  coverage=7/7 (complete)
+    9.3.1.3  stpubkey > stsharedkey: 3.0 vs 3.0 -> 0.5
+    9.3.2.2  stpubanon > stpubnet: 3.0 vs 3.0 -> 0.5
+    9.3.2.2  stpubhttp > stpubnet: 3.0 vs 3.0 -> 0.5
+    9.3.2.2  stpubkey > stpubnet: 3.0 vs 3.0 -> 0.5
+    9.3.4    stpubhttp > stnohttps: 3.0 vs 3.0 -> 0.5
+    9.3.8    stpubanon > stanon: 3.0 vs 3.0 -> 0.5
+
+Sensitivity, azprio effort over 1000 random weight sets (seed 2026): median 11.00, min 7.00, max 13.00

@@ -16,6 +16,7 @@ from pathlib import Path
 from azprio import __version__
 from azprio.collect import collect_storage
 from azprio.evaluate import evaluate
+from azprio.scoring import score_findings
 
 FIELDS = ["run_id", "tool", "check_id", "account", "status", "severity", "join_method"]
 
@@ -26,6 +27,7 @@ def scan(args: argparse.Namespace) -> None:
     snapshot = collect_storage(args.subscription, args.resource_group)
     findings = evaluate(snapshot)
     join = {a["logical_name"]: a["join_method"] for a in snapshot}
+    scored = {(s.account, s.rule_id): s.score for s in score_findings(findings, snapshot)}
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -41,7 +43,8 @@ def scan(args: argparse.Namespace) -> None:
         writer.writeheader()
         for fd in findings:
             writer.writerow({"run_id": run_id, "tool": tool, "check_id": fd.rule_id, "account": fd.account,
-                             "status": fd.status, "severity": "", "join_method": join[fd.account]})
+                             "status": fd.status, "severity": scored.get((fd.account, fd.rule_id), ""),
+                             "join_method": join[fd.account]})
 
     counts = dict(Counter(f.status for f in findings))
     print(f"run {run_id}: {len(snapshot)} accounts, {len(findings)} findings, statuses {counts}")

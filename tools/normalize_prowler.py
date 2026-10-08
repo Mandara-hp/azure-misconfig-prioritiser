@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REGISTER = ROOT / "groundtruth" / "register.csv"
+REGISTERS = [ROOT / "groundtruth" / "register.csv", ROOT / "groundtruth" / "register_ranking.csv"]
 OUT_DIR = ROOT / "results" / "prowler"
 RG_MARKER = "/resourcegroups/rg-misconfig-lab/"
 FIELDS = ["run_id", "tool", "check_id", "account", "status", "severity", "join_method"]
@@ -34,8 +34,10 @@ def logical_name(resource: dict, accounts: set[str]) -> tuple[str | None, str]:
 def main() -> None:
     src = Path(sys.argv[1])
     run_id = src.name.split("_")[-1].split(".")[0]
-    with REGISTER.open(newline="", encoding="utf-8") as f:
-        accounts = {r["account"] for r in csv.DictReader(f)}
+    accounts: set[str] = set()
+    for register in REGISTERS:
+        with register.open(newline="", encoding="utf-8") as f:
+            accounts |= {r["account"] for r in csv.DictReader(f)}
 
     data = json.loads(src.read_text(encoding="utf-8"))
     findings = data if isinstance(data, list) else data.get("findings", [])

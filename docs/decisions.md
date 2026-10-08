@@ -189,3 +189,17 @@ Known circularity: weights set with the dominance pairs known. Claim therefore r
 Metrics: dominance concordance (primary; misses scored 0 for the dominant finding), effort to cover priority set P = seeded findings on reachable accounts (secondary; expected position of last P item with random tie-breaking: s + k(n+1)/(k+1)), full tool output including out-of-scope findings. Baselines: flat, defect count, random. Sensitivity: 1000 random weight sets, seed 2026.
 Correction made while writing the protocol: defect-count baseline effort is 10, not 10.5 as stated in conversation; the per-item average was replaced by the expected position of the last priority item, which is the correct quantity and does not favour any ranker.
 Predictions recorded in the protocol before any ranking result.
+
+## D050 | 2026-10-08 | RESULT: ranking evaluation (results/ranking/2026-10-08_ranking_eval.txt) meets all pre-registered predictions
+Inputs: azprio 20261008T164327Z (11 accounts, 13 FAIL, scores in severity column), Prowler 20261008T164334Z (11 accounts, 104 FAIL), groundtruth-v2, ranking-protocol-v1.
+Concordance: azprio 1.000; defect-count 1.000; flat 0.500; Prowler 0.500 (all 6 pairs tied at "High").
+Effort (expected position of last of 7 priority findings): azprio 9.00; defect-count 10.00; flat 12.25; Prowler 23.62 (list of 104).
+Sensitivity (1000 random weight sets, seed 2026): azprio effort median 11.00, min 7.00, max 13.00.
+Interpretation (binding for the report):
+1. Context-awareness is structural and robust (concordance 1.0 for any positive weights); severity-based and flat lists cannot express context (0.5).
+2. Effort gain vs Prowler decomposes into scope/noise reduction (23.62 -> 12.25, flat list over azprio's 13 findings; partly due to azprio checking fewer rules, D041) and context weighting (12.25 -> 9.00).
+3. Effort advantage over the defect-count baseline is NOT robust to weights: median under random weights (11.00) is worse than defect-count (10.00); worst case (13.00) worse than flat. The chosen weights outperform typical random weights. Claim limited accordingly; empirical weight calibration is future work.
+
+## D051 | 2026-10-08 | Tooling notes from this run
+- Prowler exits with code 3 when any check FAILs (CI signal); use --ignore-exit-code-3 in command chains.
+- azprio now writes its risk score in the normalised 'severity' column (rank key); Prowler normaliser accepts accounts from both registers. Regression: re-normalising the original Prowler scan left all committed results unchanged.
