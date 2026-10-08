@@ -1,0 +1,8 @@
+rule_id,tool,tool_version,check_id,mapping_source,property_actually_read,mapping_valid,note
+9.3.8,prowler,5.44.0,storage_blob_public_access_level_is_disabled,prowler cis_6.0_azure.json,,yes,
+9.3.2.2,prowler,5.44.0,storage_account_public_network_access_disabled,prowler cis_6.0_azure.json,,yes,
+9.3.1.3,prowler,5.44.0,storage_account_key_access_disabled,prowler cis_6.0_azure.json,,yes,
+9.3.4,prowler,5.44.0,storage_secure_transfer_required_is_enabled,prowler cis_6.0_azure.json,,yes,
+9.3.6,prowler,5.44.0,storage_ensure_minimum_tls_version_12,prowler cis_6.0_azure.json,,yes,
+9.3.7,prowler,5.44.0,storage_cross_tenant_replication_disabled,prowler cis_6.0_azure.json,,yes,
+9.2.1,prowler,5.44.0,storage_ensure_soft_delete_is_enabled,prowler cis_6.0_azure.json,container_delete_retention_policy.enabled,no,"Check reads container soft delete (CIS 9.2.2), not blob soft delete; same check also mapped to 9.2.2. Source read 2026-10-08."

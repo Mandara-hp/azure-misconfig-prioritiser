@@ -90,3 +90,15 @@ OPEN: optional time-boxed Defender CSPM 30-day trial as a second, commercial ran
 Baseline: USD 200.00 credit remaining on 2026-10-08, before any scans. Portal shows 30 days left (expiry ~7 Nov); planning to 4 Nov (handover) for safety.
 Plan: all three scans complete and committed by 30 Oct. Decision on Pay-As-You-Go upgrade ~28 Oct (treated as irreversible).
 Mitigation: lab is code (Bicep) and verified by script, so it is reproducible in any subscription.
+
+## D026 | 2026-10-08 | Prowler 5.44.0 installed via Homebrew, pinned
+Detail: bottled formula on its own Python 3.13, isolated from project .venv (Python 3.14). Installed with HOMEBREW_NO_AUTO_UPDATE and HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK; Azure CLI confirmed unchanged at 2.90.0. brew pin prevents version drift between scans. Licence: Apache-2.0.
+
+## D027 | 2026-10-08 | Prowler check-to-rule mapping taken from Prowler's own cis_6.0_azure framework file
+Reason: avoids author-defined mapping bias; Prowler 5.44.0 supports CIS Azure 6.0 directly. Mapping recorded in evaluation/mapping_prowler.csv before any Prowler scan.
+
+## D028 | 2026-10-08 | PRE-REGISTERED PREDICTION (before any Prowler scan): Prowler misses 9.2.1 on stnosoft
+Evidence: Prowler maps both CIS 9.2.1 and 9.2.2 to storage_ensure_soft_delete_is_enabled; source code reads only container_delete_retention_policy.enabled. stnosoft has blob soft delete off, container soft delete on.
+Prediction: Prowler reports PASS for stnosoft on 9.2.1 (false negative due to mapping defect, not detection capability). Expected overall: 6 TP, 1 FN, 0 FP, 49 TN on the 56 pairs.
+Secondary observations (code reading, not tested in lab): check does not verify retention days; ignores CIS "account has containers" condition; would produce FP on accounts with blob soft delete on but container soft delete off.
+Follow-up: if confirmed, report upstream to Prowler as a GitHub issue.
