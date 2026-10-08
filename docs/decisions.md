@@ -184,3 +184,8 @@ Tag groundtruth-v2: ranking set (accounts_ranking.csv, register_ranking.csv, dom
 risk = impact x exploitability x context. Context x2 for network-dependent findings on reachable accounts (publicNetworkAccess Enabled AND defaultAction Allow); 9.3.2.2 x2 when the same account has a network-dependent defect.
 Weights (impact, exploitability, network-dependent): 9.3.8 (3,2,yes); 9.3.1.3 (3,2,yes); 9.3.2.2 (2,2,n/a); 9.3.4 (2,1,yes); 9.3.6 (2,1,yes); 9.3.7 (2,1,no); 9.2.1 (2,1,no). Grounded in CIS v6.0.0 rationale and the ATT&CK technique CIS lists per rule.
 Known circularity: weights set with the dominance pairs known. Claim therefore rests on structure, not values: unit test shows all 6 dominance pairs hold for 1000 random positive weight sets and multipliers in (1, 5]. Sensitivity analysis of the effort metric to follow in the ranking protocol.
+
+## D049 | 2026-10-08 | Ranking protocol frozen (evaluation/ranking_protocol.md, tag ranking-protocol-v1)
+Metrics: dominance concordance (primary; misses scored 0 for the dominant finding), effort to cover priority set P = seeded findings on reachable accounts (secondary; expected position of last P item with random tie-breaking: s + k(n+1)/(k+1)), full tool output including out-of-scope findings. Baselines: flat, defect count, random. Sensitivity: 1000 random weight sets, seed 2026.
+Correction made while writing the protocol: defect-count baseline effort is 10, not 10.5 as stated in conversation; the per-item average was replaced by the expected position of the last priority item, which is the correct quantity and does not favour any ranker.
+Predictions recorded in the protocol before any ranking result.
