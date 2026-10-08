@@ -1,0 +1,92 @@
+# azure-misconfig-prioritiser (azprio)
+
+MSc Cybersecurity individual project (7005SCN), Coventry University.
+**Automated Detection and Risk-Prioritisation of Cloud Misconfigurations in Microsoft Azure Environments.**
+
+**Research question:** to what extent can automated risk-prioritisation of Azure security misconfigurations improve on standard flat compliance-checklist reporting, in terms of detection accuracy and practical usefulness for remediation?
+
+The project builds a small Azure lab with deliberately seeded misconfigurations (known ground truth), a Python tool (`azprio`) that detects them against the CIS Microsoft Azure Foundations Benchmark v6.0.0 and ranks them by risk, and evaluates it against Prowler and Microsoft Defender for Cloud under protocols frozen before any results existed.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `groundtruth/` | CIS rules (`rules.csv`), detection register (56 pairs), ranking-set register (21 pairs), dominance pairs, combined-account definitions |
+| `lab/` | Infrastructure as code: `main.bicep` (8 single-defect accounts), `ranking.bicep` (3 combined-defect accounts) |
+| `src/azprio/` | The tool: `collect.py` (Azure SDK, read-only), `rules.py` (CIS rules), `evaluate.py`, `scoring.py` (risk model), `__main__.py` (CLI) |
+| `tests/` | Offline unit tests (pytest; no Azure needed) |
+| `tools/` | Evidence tooling: register generators, independent CLI verifier, comparator normalisers, scorer, ranking evaluator, Defender catalogue mapper |
+| `evaluation/` | Frozen protocols (detection, ranking), comparator mappings, Defender catalogue snapshot |
+| `results/` | Redacted results: verification reports, scans, scores, ranking evaluation |
+| `docs/decisions.md` | Dated decision log (D001 onwards): every design choice, prediction and result |
+
+## Frozen milestones (git tags)
+
+| Tag | Freezes |
+|---|---|
+| `groundtruth-v1` | Detection lab and register (8 accounts, 56 pairs), verified 56/56 by an independent tool (Azure CLI) |
+| `evaluation-protocol-v1` | Detection protocol, comparator mappings and pre-registered detection predictions |
+| `groundtruth-v2` | Ranking set (3 combined accounts, 21 pairs, 6 dominance pairs), verified 21/21 |
+| `ranking-protocol-v1` | Ranking protocol and pre-registered ranking predictions |
+
+## Results so far
+
+Detection (56 (account, rule) pairs; scored by `tools/score.py`):
+
+| Tool | TP | FP | FN | TN | Precision | Recall | Evidence |
+|---|---|---|---|---|---|---|---|
+| azprio 0.1.0 | 7 | 0 | 0 | 49 | 7/7 | 7/7 | `results/azprio/20261008T153836Z_azprio_score.txt` |
+| Prowler 5.44.0 | 6 | 0 | 1 | 49 | 6/6 | 6/7 | `results/prowler/20261008T133942Z_prowler_score.txt` |
+| Defender for Cloud (free) | - | - | - | - | - | - | pending |
+
+Prowler's single miss (CIS 9.2.1) was predicted from its source code before the scan: its check reads container soft delete instead of blob soft delete (decisions D028, D031).
+
+Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-08_ranking_eval.txt`):
+
+| Ranker | Dominance concordance (6 pairs) | Effort to cover 7 priority findings |
+|---|---|---|
+| azprio (chosen weights) | 1.000 | 9.00 |
+| Defect-count baseline | 1.000 | 10.00 |
+| Flat list | 0.500 | 12.25 |
+| Prowler 5.44.0 (severity, 104 FAIL findings) | 0.500 | 23.62 |
+
+Sensitivity: azprio effort over 1000 random weight sets: median 11.00, min 7.00, max 13.00. Context-aware ordering is robust to weights; the effort advantage over the defect-count baseline is not (decision D050).
+
+## Reproducing
+
+Tested with: Python 3.14.8, Azure CLI 2.90.0, Bicep CLI 0.47.16 (via `az bicep`), Prowler 5.44.0 (Homebrew, pinned).
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt && python -m pip install -e . --no-deps
+python -m pytest -q                      # offline unit tests
+
+az login
+az group create --name rg-misconfig-lab --location uksouth
+az deployment group create -g rg-misconfig-lab -n lab-v1 --template-file lab/main.bicep
+az deployment group create -g rg-misconfig-lab -n lab-ranking-v1 --template-file lab/ranking.bicep --mode Incremental
+python tools/verify_lab.py groundtruth/register.csv lab-v1
+python tools/verify_lab.py groundtruth/register_ranking.csv lab-ranking-v1
+
+SUB=$(az account show --query id -o tsv)
+python -m azprio scan --subscription "$SUB" --resource-group rg-misconfig-lab --out results/azprio
+prowler azure --az-cli-auth --service storage --output-formats json-ocsf csv \
+  --output-directory raw/prowler --output-filename prowler_storage_RUNID --ignore-exit-code-3
+python tools/normalize_prowler.py raw/prowler/prowler_storage_RUNID.ocsf.json
+python tools/score.py results/azprio/<run>_azprio_normalized.csv evaluation/mapping_azprio.csv check_id
+python tools/rank_eval.py <azprio_normalized.csv> <azprio_snapshot.json> <prowler_normalized.csv>
+```
+
+Cost: the lab holds empty storage accounts only (negligible cost). Teardown removes every lab resource and **cannot be undone**: `az group delete --name rg-misconfig-lab`.
+
+## Data handling and ethics
+
+Approved as Low Risk (own Azure subscription, dummy/no data, no human participants). No data is stored in any lab account; every container is private and empty. Committed results contain logical account names, rule IDs and statuses only; raw scanner output (which contains subscription and tenant identifiers) is kept in the git-ignored `raw/` folder. The collector stores only whitelisted fields (decision D042). The CIS Benchmark PDF is not redistributed.
+
+## Main limitations
+
+- Same author designed the lab and the tool: detection 7/7 is expected by construction (D040).
+- Scoring weights were set with the dominance pairs known; claims rest on structure and sensitivity analysis (D048, D050).
+- Small lab (13 seeded findings, 6 dominance pairs, 7 priority findings); no statistical significance claimed.
+- Scope: storage misconfigurations; identity and network categories are future work.
+- Comparators run in default configurations (Prowler storage checks; Defender free foundational CSPM).
