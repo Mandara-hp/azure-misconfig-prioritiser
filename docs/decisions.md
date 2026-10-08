@@ -72,3 +72,21 @@ Result: 56/56 register rows match; 0 invariant failures. Report: results/verific
 
 ## D021 | 2026-10-08 | Ground truth frozen at git tag groundtruth-v1 before any scan
 Reason: prevents post-hoc adjustment of expected results. Any later change requires a new tag and a logged reason.
+
+## D022 | 2026-10-08 | Defender for Cloud onboarded (free foundational CSPM) ~14:15 BST
+Done: registered Microsoft.Security and Microsoft.PolicyInsights; opened Defender for Cloud; MCSB initiative auto-assigned (SecurityCenterBuiltIn, "ASC Default", subscription scope).
+Plans as found: all Free except FoundationalCspm and Discovery (Standard, no trial running, no enablement time, no extensions) - interpreted as default free platform plans; CloudPosture (paid Defender CSPM) Free with 30-day trial unused.
+Verification pending: Cost Management to show no Defender charges ~48h after onboarding.
+State at onboarding: 0 assessed resources, secure score N/A.
+
+## D023 | 2026-10-08 | Comparator operational rule
+A comparator's absence of findings counts as a miss only after confirming it is operational (provider registered, policy assigned, all 8 lab accounts assessed). Defender results recorded only once all 8 accounts appear as assessed.
+
+## D024 | 2026-10-08 | Defender comparator configuration: free foundational CSPM (baseline)
+Reason: matches proposal framing (free tier, SME users), no cost risk.
+OPEN: optional time-boxed Defender CSPM 30-day trial as a second, commercial ranking comparator - to discuss with supervisor; not to be started until own scanner and scoring are ready.
+
+## D025 | 2026-10-08 | Credit and schedule constraints
+Baseline: USD 200.00 credit remaining on 2026-10-08, before any scans. Portal shows 30 days left (expiry ~7 Nov); planning to 4 Nov (handover) for safety.
+Plan: all three scans complete and committed by 30 Oct. Decision on Pay-As-You-Go upgrade ~28 Oct (treated as irreversible).
+Mitigation: lab is code (Bicep) and verified by script, so it is reproducible in any subscription.
