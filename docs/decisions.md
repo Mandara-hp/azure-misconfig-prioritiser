@@ -111,3 +111,21 @@ Expected out-of-scope noise: private link recommendation (AuditIfNotExists) on a
 ## D030 | 2026-10-08 | Strict mapping and detection protocol frozen (evaluation/protocol.md)
 Reason: scoring rules fixed before any results exist; strict same-setting mapping applied identically to all tools; adjacent findings recorded but not credited. Comparator is Defender's default free configuration ("out of the box"); custom policy assignment noted as limitation/future work.
 Ranking evaluation deliberately excluded; to be designed and frozen separately before scoring results.
+
+## D031 | 2026-10-08 | RESULT: Prowler scan 20261008T133942Z confirms prediction D028 exactly
+Result (scored by tools/score.py under evaluation-protocol-v1): TP=6 FP=0 FN=1 TN=49; precision 6/6, recall 6/7 (85.7%), FPR 0/49.
+Only FN: stnosoft 9.2.1 - storage_ensure_soft_delete_is_enabled returned PASS (reads container soft delete, not blob soft delete), as predicted from source before the scan.
+Flat-list noise: 71 FAILs in total, of which 6 are in-scope TPs; 65 out of scope (8 checks failing on all 8 accounts + 1 adjacent). Out of scope = outside this study's 7 rules, not harmless.
+Adjacent: storage_default_network_access_rule_is_denied fails only on stpubnet (CIS 9.3.2.3, caused by seeded defect).
+Consistency: checks for excluded rules 9.3.3.1 (storage_default_to_entra_authorization_enabled) and 9.3.1.1 (storage_key_rotation_90_days) fail 8/8, consistent with D012 and time-dependence exclusion.
+Coverage: 18 of 19 storage checks returned lab findings; no findings from: storage_smb_protocol_version_is_latest.
+Evidence: results/prowler/20261008T133942Z_prowler_{normalized.csv,score.txt,scored_pairs.csv}. Raw OCSF/CSV retained locally in git-ignored raw/ (contains subscription and tenant identifiers).
+
+## D032 | 2026-10-08 | Interpretation of "adjacent" operationalised in tools/score.py
+Definition used: out-of-scope check that FAILs on a seeded account and PASSes on stclean (difference attributable to the seeded defect). Makes the protocol's "related setting" label objective; does not affect TP/FP/FN/TN.
+
+## D033 | 2026-10-08 | Prowler findings joined to logical accounts by name prefix (D016 fallback)
+Reason: logicalName tag not exposed in Prowler OCSF resource labels; all 144 lab findings matched a unique logical prefix.
+
+## D034 | 2026-10-08 | Scoring pipeline: tool-specific normaliser + one tool-agnostic scorer
+Reason: identical scoring code (tools/score.py) applied to Prowler, Defender and the project tool; normalisers emit a redacted common schema (check, logical account, status, severity) with no subscription/tenant identifiers.

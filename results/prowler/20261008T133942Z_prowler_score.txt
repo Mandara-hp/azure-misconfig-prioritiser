@@ -1,0 +1,21 @@
+Score: 20261008T133942Z_prowler | mapping mapping_prowler.csv (key: check_id) | protocol evaluation-protocol-v1
+TP=6 FP=0 FN=1 TN=49 (total 56)
+precision 6/6 = 100.0% | recall 6/7 = 85.7% | false-positive rate 0/49 = 0.0%
+
+Missed seeded pairs (FN):
+  stnosoft 9.2.1 via storage_ensure_soft_delete_is_enabled -> PASS
+False positives (FP):
+  none
+Rules with no mapped check (not covered): 0 pairs
+Mapped but no result (not evaluated): none
+
+Out-of-scope FAILs (not scored): check -> accounts failing
+  storage_blob_versioning_is_enabled: 8/8
+  storage_default_network_access_rule_is_denied: 1/8  [ADJACENT: stpubnet]
+  storage_default_to_entra_authorization_enabled: 8/8
+  storage_ensure_encryption_with_customer_managed_keys: 8/8
+  storage_ensure_private_endpoints_in_storage_accounts: 8/8
+  storage_geo_redundant_enabled: 8/8
+  storage_infrastructure_encryption_is_enabled: 8/8
+  storage_key_rotation_90_days: 8/8
+  storage_smb_channel_encryption_with_secure_algorithm: 8/8
