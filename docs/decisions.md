@@ -179,3 +179,8 @@ Verifier generalised (register path and label arguments; extra accounts in the r
 Results: ranking set 21/21, 0 problems; v1 re-check 56/56, 0 problems (only difference from original report: one INFO line naming the 3 new accounts).
 Evidence preserved: original v1 report kept unchanged; re-check saved separately as 2026-10-08_lab-v1-recheck-after-ranking_verification.txt.
 Tag groundtruth-v2: ranking set (accounts_ranking.csv, register_ranking.csv, dominance_pairs.csv, ranking.bicep) frozen before any ranking score exists. groundtruth-v1 unchanged.
+
+## D048 | 2026-10-08 | Scoring model chosen; implemented in src/azprio/scoring.py
+risk = impact x exploitability x context. Context x2 for network-dependent findings on reachable accounts (publicNetworkAccess Enabled AND defaultAction Allow); 9.3.2.2 x2 when the same account has a network-dependent defect.
+Weights (impact, exploitability, network-dependent): 9.3.8 (3,2,yes); 9.3.1.3 (3,2,yes); 9.3.2.2 (2,2,n/a); 9.3.4 (2,1,yes); 9.3.6 (2,1,yes); 9.3.7 (2,1,no); 9.2.1 (2,1,no). Grounded in CIS v6.0.0 rationale and the ATT&CK technique CIS lists per rule.
+Known circularity: weights set with the dominance pairs known. Claim therefore rests on structure, not values: unit test shows all 6 dominance pairs hold for 1000 random positive weight sets and multipliers in (1, 5]. Sensitivity analysis of the effort metric to follow in the ranking protocol.
