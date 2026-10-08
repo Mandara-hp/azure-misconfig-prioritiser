@@ -62,3 +62,13 @@ Detail: stanon allows anonymous access at account level but its only container i
 ## D018 | 2026-10-08 | Toolchain pinned: Bicep CLI 0.47.16 via az bicep (0.48.1 available, not adopted)
 Reason: reproducibility; no needed features in newer release. Bicep invoked as az bicep, not a standalone binary.
 Verified: az bicep build passes with no warnings.
+
+## D019 | 2026-10-08 | CIS 9.3.6 retained; 9.2.2 fallback not used
+Evidence: deployment lab-v1 (UK South) accepted and stored minimumTlsVersion=TLS1_0 on sttls, confirmed by read-back. TLS 1.0 retirement did not block ARM configuration on this date.
+
+## D020 | 2026-10-08 | Lab verified by independent CLI script tools/verify_lab.py
+Reason: confirms ground truth using the Azure CLI, a different code path from the project scanner (Azure SDK), avoiding circular verification. Also checks design invariants (1 container per account, network ACLs, retention days).
+Result: 56/56 register rows match; 0 invariant failures. Report: results/verification/2026-10-08_lab-v1_verification.txt (resource names only, no subscription/tenant IDs). Dates in UTC.
+
+## D021 | 2026-10-08 | Ground truth frozen at git tag groundtruth-v1 before any scan
+Reason: prevents post-hoc adjustment of expected results. Any later change requires a new tag and a logged reason.
