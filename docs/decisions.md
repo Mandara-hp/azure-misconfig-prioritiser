@@ -152,3 +152,10 @@ Verification: 21 offline unit tests (tests/test_rules.py), including a guard tha
 ## D040 | 2026-10-08 | PRE-REGISTERED PREDICTION (before any project-tool scan): azprio detects 7 of 7
 Prediction: TP=7, FP=0, FN=0, TN=49 on the 56 pairs.
 Circularity caveat (stated before the scan): the same author designed the lab and the scanner, so full detection is expected by construction and is weak evidence on its own. Mitigations: ground truth verified by an independent tool (Azure CLI, D020); both comparators run against the identical lab and frozen protocol; the project's claimed contribution is risk prioritisation, evaluated separately, not detection.
+
+## D041 | 2026-10-08 | RESULT: azprio scan 20261008T153836Z confirms prediction D040
+Result (tools/score.py, evaluation-protocol-v1, identity mapping evaluation/mapping_azprio.csv): TP=7 FP=0 FN=0 TN=49; precision 7/7, recall 7/7, FPR 0/49. Join via logicalName tag (D016) for all 8 accounts. 21 unit tests passed before the scan.
+Interpretation limits: circularity caveat (D040) applies; zero out-of-scope findings reflects the tool's narrower rule set (7 rules) as well as design - not directly comparable to Prowler's 71 FAILs across 19 checks.
+
+## D042 | 2026-10-08 | Data minimisation in collector (src/azprio/collect.py)
+Only whitelisted fields stored (6 rule settings, networkAcls.defaultAction, blob/container soft-delete policies, container count). Raw SDK payload contains endpoint URLs and resource IDs embedding the subscription ID; these are never written. Verified: 0 subscription-ID occurrences across all four output files. Subscription ID passed as argument only.
