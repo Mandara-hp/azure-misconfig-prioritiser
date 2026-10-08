@@ -10,7 +10,7 @@ import csv
 import json
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,7 +95,7 @@ def main() -> None:
             f"({row['expected_state']})"
         )
 
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(UTC).date()
     summary = f"{len(register)} register rows checked; {problems} problem(s). Resource group: {RG}. Date (UTC): {today}"
     report = "\n".join([summary, "", *lines]) + "\n"
     out_file = OUT_DIR / f"{today}_lab-v1_verification.txt"

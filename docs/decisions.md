@@ -129,3 +129,12 @@ Reason: logicalName tag not exposed in Prowler OCSF resource labels; all 144 lab
 
 ## D034 | 2026-10-08 | Scoring pipeline: tool-specific normaliser + one tool-agnostic scorer
 Reason: identical scoring code (tools/score.py) applied to Prowler, Defender and the project tool; normalisers emit a redacted common schema (check, logical account, status, severity) with no subscription/tenant identifiers.
+
+## D035 | 2026-10-08 | Project packaged (pyproject.toml); lint rules pinned in repo
+Detail: azprio installable (pip install -e .), src layout; ruff rule set explicitly selected (E, F, W, I, B, UP, DTZ; line length 120) so lint results do not depend on ruff defaults; pytest configured for tests/.
+
+## D036 | 2026-10-08 | Lint-only refactor of evidence tools regression-checked
+Change: UP017 (timezone.utc -> UTC alias) in three tools; two long lines in score.py split. Re-ran score.py (Prowler) and verify_lab.py: no committed result file changed (byte-identical), so behaviour is unchanged.
+
+## D037 | 2026-10-08 | Observation: inconsistent handling of "no file shares" across sibling Prowler checks
+storage_smb_protocol_version_is_latest produced no findings (accounts without file shares skipped), while storage_smb_channel_encryption_with_secure_algorithm FAILed on all 8 accounts, none of which has a file share. Out of scope, not scored; noted as an example of flat-list noise.

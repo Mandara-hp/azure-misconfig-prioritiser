@@ -75,15 +75,25 @@ def main() -> None:
 
     tp, fp, fn, tn = counts["TP"], counts["FP"], counts["FN"], counts["TN"]
     stem = norm_path.stem.replace("_normalized", "")
+    fn_lines = [
+        f"  {p['account']} {p['rule_id']} via {p['mapped_checks']} -> {p['tool_results']}"
+        for p in pairs
+        if p["classification"] == "FN"
+    ]
+    fp_lines = [
+        f"  {p['account']} {p['rule_id']} via {p['mapped_checks']}"
+        for p in pairs
+        if p["classification"] == "FP"
+    ]
     lines = [
         f"Score: {stem} | mapping {map_path.name} (key: {key}) | protocol evaluation-protocol-v1",
         f"TP={tp} FP={fp} FN={fn} TN={tn} (total {sum(counts.values())})",
         f"precision {ratio(tp, tp + fp)} | recall {ratio(tp, tp + fn)} | false-positive rate {ratio(fp, fp + tn)}",
         "",
         "Missed seeded pairs (FN):",
-        *[f"  {p['account']} {p['rule_id']} via {p['mapped_checks']} -> {p['tool_results']}" for p in pairs if p["classification"] == "FN"],
+        *fn_lines,
         "False positives (FP):",
-        *([f"  {p['account']} {p['rule_id']} via {p['mapped_checks']}" for p in pairs if p["classification"] == "FP"] or ["  none"]),
+        *(fp_lines or ["  none"]),
         f"Rules with no mapped check (not covered): {len(not_covered)} pairs",
         f"Mapped but no result (not evaluated): {', '.join(not_evaluated) or 'none'}",
         "",

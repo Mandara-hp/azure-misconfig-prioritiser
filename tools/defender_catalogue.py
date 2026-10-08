@@ -12,7 +12,7 @@ Reads definitions and assignment configuration only - no assessment results.
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,7 +92,7 @@ def main() -> None:
             by_policy.setdefault(guid(pid), []).append(meta)
 
     lines = [
-        f"Defender catalogue mapping | generated (UTC) {datetime.now(timezone.utc):%Y-%m-%d %H:%M}",
+        f"Defender catalogue mapping | generated (UTC) {datetime.now(UTC):%Y-%m-%d %H:%M}",
         f"Initiative: {setdef.get('displayName')} | version {setdef.get('version', 'n/a')} | {len(in_set)} policies",
         "",
         "== Per CIS rule (via CIS-listed policy) ==",
@@ -116,7 +116,7 @@ def main() -> None:
         lines.append(f"{status:<13} | {eff} | {field(m, 'severity')} | {field(m, 'displayName')} | {pol}")
 
     report = "\n".join(lines) + "\n"
-    out = OUT_DIR / f"{datetime.now(timezone.utc):%Y-%m-%d}_defender_catalogue.txt"
+    out = OUT_DIR / f"{datetime.now(UTC):%Y-%m-%d}_defender_catalogue.txt"
     out.write_text(report, encoding="utf-8")
     print(report)
     print(f"Written to {out.relative_to(ROOT)}")

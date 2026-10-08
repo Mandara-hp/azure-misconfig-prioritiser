@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azprio"
+version = "0.1.0"
+description = "Detection and risk-prioritisation of Azure misconfigurations mapped to CIS Microsoft Azure Foundations Benchmark v6.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "azure-identity",
+    "azure-mgmt-resource==26.0.0",
+    "azure-mgmt-storage",
+    "azure-mgmt-network",
+    "azure-mgmt-authorization",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# Explicit rule set so results do not depend on ruff's defaults.
+select = ["E", "F", "W", "I", "B", "UP", "DTZ"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
