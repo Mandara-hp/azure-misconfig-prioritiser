@@ -203,3 +203,8 @@ Interpretation (binding for the report):
 ## D051 | 2026-10-08 | Tooling notes from this run
 - Prowler exits with code 3 when any check FAILs (CI signal); use --ignore-exit-code-3 in command chains.
 - azprio now writes its risk score in the normalised 'severity' column (rank key); Prowler normaliser accepts accounts from both registers. Regression: re-normalising the original Prowler scan left all committed results unchanged.
+
+## D052 | 2026-10-08 | Defender coverage check: 0 of 11 lab accounts assessed at ~17:52 BST
+Onboarding ~14:15 BST (D022); no assessments on any lab storage account ~3.6 h later (read-only coverage count; no statuses read, per D023). Ranking accounts added ~17:13 BST.
+Comparator property for the report: time to first assessment (Defender free tier: hours; Prowler: seconds per scan).
+Plan: re-check 2026-10-09 morning. If still 0, consider an on-demand Azure Policy compliance scan for the resource group (accelerates the scheduled evaluation; does not change configuration) - to be logged if used.
