@@ -227,3 +227,6 @@ Reason: storage evaluation is complete with all predictions confirmed; adding a 
 ## D056 | 2026-10-09 | Experimental phase complete; results frozen at tag results-v1
 All three tools measured against frozen ground truth and protocols; every pre-registered prediction (D028, D029, D040, ranking protocol) confirmed. Report numbers are to be cited from this tag.
 Lab retained (negligible cost) for possible re-runs until the Pay-As-You-Go / teardown decision (~28 Oct).
+
+## D057 | 2026-10-09 | Report outline created (working document, kept outside the repository)
+Sections mapped to CW2 marking criteria with word budgets proportional to marks (~7,100 words) and to the decisions/results evidencing each point. Open checks: word-count exclusions and due-date ambiguity in the CW2 brief.
