@@ -1,0 +1,57 @@
+account,rule_id,expected_state,mapped_checks,tool_results,classification
+stclean,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+stclean,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+stclean,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+stclean,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+stclean,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stclean,9.3.7,compliant,NONE,-,TN
+stclean,9.2.1,compliant,NONE,-,TN
+stanon,9.3.8,non_compliant,Storage account public access should be disallowed,FAIL,TP
+stanon,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+stanon,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+stanon,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+stanon,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stanon,9.3.7,compliant,NONE,-,TN
+stanon,9.2.1,compliant,NONE,-,TN
+stpubnet,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+stpubnet,9.3.2.2,non_compliant,Storage accounts should disable public network access,-,FN
+stpubnet,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+stpubnet,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+stpubnet,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stpubnet,9.3.7,compliant,NONE,-,TN
+stpubnet,9.2.1,compliant,NONE,-,TN
+stsharedkey,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+stsharedkey,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+stsharedkey,9.3.1.3,non_compliant,Storage accounts should prevent shared key access,FAIL,TP
+stsharedkey,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+stsharedkey,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stsharedkey,9.3.7,compliant,NONE,-,TN
+stsharedkey,9.2.1,compliant,NONE,-,TN
+stnohttps,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+stnohttps,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+stnohttps,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+stnohttps,9.3.4,non_compliant,Secure transfer to storage accounts should be enabled,FAIL,TP
+stnohttps,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stnohttps,9.3.7,compliant,NONE,-,TN
+stnohttps,9.2.1,compliant,NONE,-,TN
+sttls,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+sttls,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+sttls,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+sttls,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+sttls,9.3.6,non_compliant,Storage accounts should have the specified minimum TLS version,-,FN
+sttls,9.3.7,compliant,NONE,-,TN
+sttls,9.2.1,compliant,NONE,-,TN
+stxtenant,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+stxtenant,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+stxtenant,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+stxtenant,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+stxtenant,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stxtenant,9.3.7,non_compliant,NONE,-,FN
+stxtenant,9.2.1,compliant,NONE,-,TN
+stnosoft,9.3.8,compliant,Storage account public access should be disallowed,PASS,TN
+stnosoft,9.3.2.2,compliant,Storage accounts should disable public network access,-,TN
+stnosoft,9.3.1.3,compliant,Storage accounts should prevent shared key access,PASS,TN
+stnosoft,9.3.4,compliant,Secure transfer to storage accounts should be enabled,PASS,TN
+stnosoft,9.3.6,compliant,Storage accounts should have the specified minimum TLS version,-,TN
+stnosoft,9.3.7,compliant,NONE,-,TN
+stnosoft,9.2.1,non_compliant,NONE,-,FN

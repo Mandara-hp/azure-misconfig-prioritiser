@@ -37,11 +37,11 @@ Detection (56 (account, rule) pairs; scored by `tools/score.py`):
 |---|---|---|---|---|---|---|---|
 | azprio 0.1.0 | 7 | 0 | 0 | 49 | 7/7 | 7/7 | `results/azprio/20261008T153836Z_azprio_score.txt` |
 | Prowler 5.44.0 | 6 | 0 | 1 | 49 | 6/6 | 6/7 | `results/prowler/20261008T133942Z_prowler_score.txt` |
-| Defender for Cloud (free) | - | - | - | - | - | - | pending |
+| Defender for Cloud (free, MCSB 57.60.0) | 3 | 0 | 4 | 49 | 3/3 | 3/7 | `results/defender/20261009T115220Z_defender_score.txt` |
 
 Prowler's single miss (CIS 9.2.1) was predicted from its source code before the scan: its check reads container soft delete instead of blob soft delete (decisions D028, D031).
 
-Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-08_ranking_eval.txt`):
+Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-09_ranking_eval.txt`):
 
 | Ranker | Dominance concordance (6 pairs) | Effort to cover 7 priority findings |
 |---|---|---|
@@ -49,6 +49,7 @@ Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-08_ranking_
 | Defect-count baseline | 1.000 | 10.00 |
 | Flat list | 0.500 | 12.25 |
 | Prowler 5.44.0 (severity, 104 FAIL findings) | 0.500 | 23.62 |
+| Defender for Cloud free (severity, 21 FAIL findings) | 0.250 | incomplete: 3 of 7 reported |
 
 Sensitivity: azprio effort over 1000 random weight sets: median 11.00, min 7.00, max 13.00. Context-aware ordering is robust to weights; the effort advantage over the defect-count baseline is not (decision D050).
 

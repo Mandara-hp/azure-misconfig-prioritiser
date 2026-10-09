@@ -43,6 +43,7 @@ def main() -> None:
     for f in findings:
         status[(f["check_id"], f["account"])].add(f["status"])
     seeded = {r["account"] for r in register if r["expected_state"] == "non_compliant"}
+    in_register = {r["account"] for r in register}
 
     counts = {"TP": 0, "FP": 0, "FN": 0, "TN": 0}
     pairs, not_evaluated, not_covered = [], [], []
@@ -70,7 +71,7 @@ def main() -> None:
 
     out_of_scope: dict[str, list[str]] = defaultdict(list)
     for (check, account), sts in status.items():
-        if check not in mapped and "FAIL" in sts:
+        if check not in mapped and "FAIL" in sts and account in in_register:
             out_of_scope[check].append(account)
 
     tp, fp, fn, tn = counts["TP"], counts["FP"], counts["FN"], counts["TN"]
@@ -104,7 +105,7 @@ def main() -> None:
         clean_status = status.get((check, CLEAN), set())
         adjacent = [a for a in accts if a in seeded and "FAIL" not in clean_status and clean_status]
         tag = f"  [ADJACENT: {', '.join(adjacent)}]" if adjacent else ""
-        lines.append(f"  {check}: {len(accts)}/8{tag}")
+        lines.append(f"  {check}: {len(accts)}/{len(in_register)}{tag}")
 
     report = "\n".join(lines) + "\n"
     (norm_path.parent / f"{stem}_score.txt").write_text(report, encoding="utf-8")

@@ -1,0 +1,67 @@
+run_id,tool,check_id,account,status,severity,join_method
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stanon,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stclean,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stnohttps,FAIL,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stnosoft,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stpubanon,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stpubhttp,FAIL,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stpubkey,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stpubnet,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stsharedkey,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,sttls,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Secure transfer to storage accounts should be enabled,stxtenant,PASS,High,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stanon,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stclean,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stnohttps,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stnosoft,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stpubanon,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stpubhttp,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stpubkey,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stpubnet,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stsharedkey,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,sttls,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account public access should be disallowed,stxtenant,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stanon,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stclean,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stnohttps,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stnosoft,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stpubanon,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stpubhttp,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stpubkey,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stpubnet,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stsharedkey,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,sttls,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage account should use a private link connection,stxtenant,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stanon,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stclean,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stnohttps,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stnosoft,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stpubanon,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stpubhttp,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stpubkey,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stpubnet,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stsharedkey,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,sttls,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should be migrated to new Azure Resource Manager resources,stxtenant,PASS,Low,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stanon,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stclean,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stnohttps,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stnosoft,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stpubanon,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stpubhttp,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stpubkey,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stpubnet,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stsharedkey,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,sttls,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should prevent shared key access,stxtenant,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stanon,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stclean,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stnohttps,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stnosoft,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stpubanon,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stpubhttp,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stpubkey,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stpubnet,FAIL,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stsharedkey,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,sttls,PASS,Medium,prefix
+20261009T115220Z,defender-free-mcsb-57.60.0,Storage accounts should restrict network access using virtual network rules,stxtenant,PASS,Medium,prefix

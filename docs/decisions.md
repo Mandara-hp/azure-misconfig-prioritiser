@@ -208,3 +208,15 @@ Interpretation (binding for the report):
 Onboarding ~14:15 BST (D022); no assessments on any lab storage account ~3.6 h later (read-only coverage count; no statuses read, per D023). Ranking accounts added ~17:13 BST.
 Comparator property for the report: time to first assessment (Defender free tier: hours; Prowler: seconds per scan).
 Plan: re-check 2026-10-09 morning. If still 0, consider an on-demand Azure Policy compliance scan for the resource group (accelerates the scheduled evaluation; does not change configuration) - to be logged if used.
+
+## D053 | 2026-10-09 | RESULT: Defender free snapshot 20261009T115220Z confirms prediction D029 exactly
+Coverage condition (D023) met: 11/11 lab accounts assessed, 6 assessments each (= the 6 storage recommendations assigned with non-Disabled effect in MCSB 57.60.0, per the catalogue).
+Detection (v1, evaluation-protocol-v1): TP=3 FP=0 FN=4 TN=49; precision 3/3, recall 3/7 (42.9%). Misses: stpubnet 9.3.2.2 and sttls 9.3.6 (recommendations exist in catalogue, not assigned, no result), stxtenant 9.3.7 and stnosoft 9.2.1 (no recommendation). Limit is configuration, not detection capability.
+Ranking (ranking-protocol-v1): concordance 0.250 as predicted; priority coverage 3/7 (incomplete), effort over covered items 15.33, not comparable to complete rankers.
+Out-of-scope FAILs: private link on all accounts; virtual-network rules on reachable accounts (adjacent on stpubnet). 21 FAILs in total on 11 accounts.
+Time to first assessment: between 3.6 h (0/11 at 17:52 BST on 8 Oct) and 22.5 h (11/11 at 12:49 BST on 9 Oct) after onboarding.
+Context: Defender recall (42.9%) lies within the 7.1-78.6% range reported by Moss (2026).
+
+## D054 | 2026-10-09 | score.py out-of-scope display fixed (denominator and account filter)
+Bug: out-of-scope table used a hard-coded denominator of 8 and counted accounts outside the register (shown as 11/8 for Defender's 11-account snapshot). TP/FP/FN/TN unaffected (computed over register rows only).
+Fix: count only register accounts; denominator = number of register accounts. Regression: re-scoring the committed Prowler (20261008T133942Z) and azprio (20261008T153836Z) runs left their score files unchanged.
