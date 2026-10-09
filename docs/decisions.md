@@ -220,3 +220,10 @@ Context: Defender recall (42.9%) lies within the 7.1-78.6% range reported by Mos
 ## D054 | 2026-10-09 | score.py out-of-scope display fixed (denominator and account filter)
 Bug: out-of-scope table used a hard-coded denominator of 8 and counted accounts outside the register (shown as 11/8 for Defender's 11-account snapshot). TP/FP/FN/TN unaffected (computed over register rows only).
 Fix: count only register accounts; denominator = number of register accounts. Regression: re-scoring the committed Prowler (20261008T133942Z) and azprio (20261008T153836Z) runs left their score files unchanged.
+
+## D055 | 2026-10-09 | Scope fixed: storage is the evaluated core; identity (RBAC) and network categories are future work
+Reason: storage evaluation is complete with all predictions confirmed; adding a partially evaluated category before the 30 Oct scan deadline would weaken the report more than it strengthens it. Proposal listed three categories; deviation to be discussed in the project-management and critical self-evaluation sections (handbook s12).
+
+## D056 | 2026-10-09 | Experimental phase complete; results frozen at tag results-v1
+All three tools measured against frozen ground truth and protocols; every pre-registered prediction (D028, D029, D040, ranking protocol) confirmed. Report numbers are to be cited from this tag.
+Lab retained (negligible cost) for possible re-runs until the Pay-As-You-Go / teardown decision (~28 Oct).
