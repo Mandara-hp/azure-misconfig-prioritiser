@@ -84,3 +84,13 @@ def score_findings(
         rationale = f"impact {w.impact} x exploitability {w.exploitability} x context {context}"
         scored.append(ScoredFinding(f.account, f.rule_id, score, reachable, rationale))
     return sorted(scored, key=lambda s: (-s.score, s.account, s.rule_id))
+
+
+def competition_ranks(scores: list[float]) -> list[int]:
+    """Standard competition ranking ("1, 1, 3") for scores sorted high to low: ties share a rank."""
+    ranks: list[int] = []
+    previous = None
+    for position, score in enumerate(scores, start=1):
+        ranks.append(ranks[-1] if ranks and score == previous else position)
+        previous = score
+    return ranks

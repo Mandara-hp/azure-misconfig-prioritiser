@@ -230,3 +230,9 @@ Lab retained (negligible cost) for possible re-runs until the Pay-As-You-Go / te
 
 ## D057 | 2026-10-09 | Report outline created (working document, kept outside the repository)
 Sections mapped to CW2 marking criteria with word budgets proportional to marks (~7,100 words) and to the decisions/results evidencing each point. Open checks: word-count exclusions and due-date ambiguity in the CW2 brief.
+
+## D058 | 2026-10-09 | Ranked remediation report added to azprio (user-facing output of the prioritisation)
+azprio scan now writes <run>_azprio_ranked.csv (rank, score, account, rule, CIS requirement, observed value, reachability, reason) and prints the ranked list. Ties share a rank (standard competition ranking, "1, 1, 3").
+Reason: the research question concerns practical usefulness for remediation; the score rationale existed (D048) but was not shown to users.
+Verification: 2 new tests (28 total pass); regression - FAIL-finding scores in run 20261009T145947Z identical to run 20261008T164327Z used for results-v1, so frozen results are unaffected.
+Note for report: stpubnet 9.3.2.2 is reachable but scores context 1 by design (D048 rule 2: exposure multiplied only when the account also has a network-dependent weakness).

@@ -5,7 +5,7 @@ import random
 from pathlib import Path
 
 from azprio.evaluate import evaluate
-from azprio.scoring import WEIGHTS, Weight, is_reachable, score_findings
+from azprio.scoring import WEIGHTS, Weight, competition_ranks, is_reachable, score_findings
 
 GT = Path(__file__).resolve().parents[1] / "groundtruth"
 BOOLS = {"true": True, "false": False}
@@ -83,3 +83,13 @@ def test_reachable_requires_public_access_and_allow_rule():
     assert is_reachable(acct("Enabled", "Allow"))
     assert not is_reachable(acct("Enabled", "Deny"))
     assert not is_reachable(acct("Disabled", "Allow"))
+
+
+def test_competition_ranks_share_rank_on_ties():
+    assert competition_ranks([12, 12, 8, 8, 8, 6]) == [1, 1, 3, 3, 3, 6]
+
+
+def test_lab_rank_positions():
+    snap = snapshot_from_registers()
+    ranked = score_findings(evaluate(snap), snap)
+    assert competition_ranks([s.score for s in ranked]) == [1, 1, 3, 3, 3, 6, 6, 8, 8, 10, 10, 10, 10]
