@@ -53,6 +53,8 @@ Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-09_ranking_
 
 Sensitivity: azprio effort over 1000 random weight sets: median 11.00, min 7.00, max 13.00. Context-aware ordering is robust to weights; the effort advantage over the defect-count baseline is not (decision D050).
 
+Figures for the report (`figures/`) are generated from the frozen result files with `python tools/make_figures.py` (requires matplotlib; numbers are printed for checking).
+
 ## Reproducing
 
 Tested with: Python 3.14.8, Azure CLI 2.90.0, Bicep CLI 0.47.16 (via `az bicep`), Prowler 5.44.0 (Homebrew, pinned).
