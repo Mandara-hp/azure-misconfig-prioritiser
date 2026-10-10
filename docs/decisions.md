@@ -261,3 +261,14 @@ Total 43 tests pass. Synthetic inputs only; no committed result touched.
 Decision: extend evaluation to network (CIS RDP/SSH from Internet) and IAM (custom subscription administrator roles), restoring the three categories promised in CW1. Storage results (results-v1) untouched; extension gets its own ground truth, protocol addendum and result tag.
 Ethics (P196836) coverage: Objective 2 and the project summary name "storage, identity (IAM) and network misconfigurations"; Methods name "overly permissive role assignments, open network security group rules". Design uses NSGs left unattached (no exposure) and custom role definitions never assigned (no permission granted) - narrower than the approved description.
 Commitment: "misconfigured resources will be deleted after testing" includes subscription-scope custom roles, which resource-group deletion does not remove; separate cleanup step required at teardown.
+
+## D065 | 2026-10-10 | Extension ground truth (network + IAM) designed and generated; templates written
+Rules (CIS v6.0.0, Level 1, Automated): 7.1 RDP and 7.2 SSH from Internet (NSG), 5.4 no custom subscription administrator roles. Excluded with reasons: 5.7, 5.3.3 (need extra identities/assignments; design never assigns roles), 7.3, 7.4 (same mechanism as 7.1/7.2).
+Objects: 5 unattached NSGs (clean false-positive trap; RDP basic; RDP port range + Internet tag; SSH protocol Any; SSH plural fields) and 3 never-assigned custom roles (wildcard *; read-only control; Microsoft.Storage/* false-positive trap).
+Register: groundtruth/register_ext.csv, 13 pairs, 5 seeded; invariants enforced by tools/make_register_ext.py.
+Templates: lab/ext_network.bicep (resource group), lab/ext_iam.bicep (subscription scope; requires explicit deletion after testing).
+Extension is detection-only (no dominance pairs): all NSGs share the same context (unattached), and attaching any would break the ethics wording.
+
+## D066 | 2026-10-10 | Process error: template with a build error committed (64b44aa); fixed forward
+Cause: in the command chain, git add/commit followed the heredoc terminator and therefore ran unconditionally after a failed Bicep build (BCP138: for-expression inside concat in an output). Nothing was deployed.
+Fix: output split into two plain outputs; both templates build. History not rewritten (fix-forward commit). Prevention: git commands now chained on the heredoc's opening line so they run only if every prior step succeeds.

@@ -63,4 +63,5 @@ resource multiNsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   }
 }
 
-output nsgNames array = concat([for (n, i) in nsgs: simpleNsg[i].name], [ multiNsg.name ])
+output simpleNsgNames array = [for (n, i) in nsgs: simpleNsg[i].name]
+output multiNsgName string = multiNsg.name
