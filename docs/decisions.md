@@ -256,3 +256,8 @@ tests/test_collect.py (1 test): collector keeps only whitelisted fields; resourc
 Total 43 tests pass. Synthetic inputs only; no committed result touched.
 
 ## D063 | 2026-10-10 | README reproduction steps extended with Defender snapshot and normalisation
+
+## D064 | 2026-10-10 | Scope extended to network and IAM; ethics coverage confirmed
+Decision: extend evaluation to network (CIS RDP/SSH from Internet) and IAM (custom subscription administrator roles), restoring the three categories promised in CW1. Storage results (results-v1) untouched; extension gets its own ground truth, protocol addendum and result tag.
+Ethics (P196836) coverage: Objective 2 and the project summary name "storage, identity (IAM) and network misconfigurations"; Methods name "overly permissive role assignments, open network security group rules". Design uses NSGs left unattached (no exposure) and custom role definitions never assigned (no permission granted) - narrower than the approved description.
+Commitment: "misconfigured resources will be deleted after testing" includes subscription-scope custom roles, which resource-group deletion does not remove; separate cleanup step required at teardown.
