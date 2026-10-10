@@ -243,3 +243,9 @@ Dependency: matplotlib 3.11.2 in optional 'figures' group; requirements.txt re-f
 
 ## D060 | 2026-10-09 | Repository history scanned for identifiers: clean
 Full git history (all commits, all branches) searched for subscription ID, tenant ID, account user name and tenant domain: 0 matches each. raw/ never committed. Supports data-protection claims (D042).
+
+## D061 | 2026-10-10 | Raw scanner evidence backed up to university OneDrive and verified
+raw/ (Prowler OCSF/CSV, Defender assessments and catalogue snapshots; contains subscription/tenant identifiers, therefore never committed) zipped as raw_backup_20261009.zip (542 KB, 10 entries) and uploaded to OneDrive My files > MSc-Project-data > raw (Coventry University storage; not shared).
+SHA-256: da74184bb44987d17d39027fc6349144d637c06adad84f64cfe129b383ec43e8
+Verification: copy re-downloaded from OneDrive on 2026-10-10 has the identical SHA-256, so the backup is byte-identical to the original.
+Reason: handbook s4.1 (secure backup, retain own copy); raw evidence cannot be regenerated after lab/credit expiry.
