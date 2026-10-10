@@ -39,7 +39,8 @@ resource simpleNsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = [for n
   }
 }]
 
-// Plural-field variant: lists of ports and sources (CIS audit checks both singular and plural fields).
+// Plural-field variant: list of destination ports (CIS audit checks singular and plural fields).
+// Azure rejects overlapping source-prefix lists, so a plural source list cannot contain 0.0.0.0/0 (D067).
 resource multiNsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   name: 'nsg-sshmulti'
   location: location
@@ -53,7 +54,7 @@ resource multiNsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
           direction: 'Inbound'
           access: 'Allow'
           protocol: 'Tcp'
-          sourceAddressPrefixes: [ '198.51.100.0/24', '0.0.0.0/0' ]
+          sourceAddressPrefix: '0.0.0.0/0'
           sourcePortRange: '*'
           destinationAddressPrefix: '*'
           destinationPortRanges: [ '443', '22' ]

@@ -272,3 +272,11 @@ Extension is detection-only (no dominance pairs): all NSGs share the same contex
 ## D066 | 2026-10-10 | Process error: template with a build error committed (64b44aa); fixed forward
 Cause: in the command chain, git add/commit followed the heredoc terminator and therefore ran unconditionally after a failed Bicep build (BCP138: for-expression inside concat in an output). Nothing was deployed.
 Fix: output split into two plain outputs; both templates build. History not rewritten (fix-forward commit). Prevention: git commands now chained on the heredoc's opening line so they run only if every prior step succeeds.
+
+## D067 | 2026-10-10 | nsg-sshmulti redesigned: Azure rejects overlapping source-prefix lists
+First network deployment failed (OverlappingSubnetsNotPermittedInSecurityRule): a sourceAddressPrefixes list cannot contain 0.0.0.0/0 together with any other prefix. A plural source list that includes the whole Internet therefore cannot exist in Azure (platform constraint; noted for the report).
+Change: nsg-sshmulti keeps the plural-field test through destinationPortRanges [443, 22] with single source 0.0.0.0/0. Still non-compliant on 7.2; register_ext.csv regenerated and byte-identical (13 rows, 5 seeded). 4 NSGs created by the failed run were confirmed unchanged by full what-if (4 no change) before redeploying.
+
+## D068 | 2026-10-10 | Extension deployed: lab-ext-network-v1 (5 NSGs, unattached) and lab-ext-iam-v1 (3 custom roles, never assigned)
+IAM deployment ran although the network deployment had failed, because a grep pipe masked the failed exit status (second chaining flaw; harmless - IAM deployment was intended). Prevention: no pipes on deployment commands.
+Custom role definitions became visible in az role definition list only after a short replication delay (~5 min).
