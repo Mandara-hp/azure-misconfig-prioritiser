@@ -1,0 +1,14 @@
+account,object_type,rule_id,property_checked,expected_value,expected_state
+nsg-clean,nsg,7.1,internetInboundRdp,false,compliant
+nsg-clean,nsg,7.2,internetInboundSsh,false,compliant
+nsg-rdp,nsg,7.1,internetInboundRdp,true,non_compliant
+nsg-rdp,nsg,7.2,internetInboundSsh,false,compliant
+nsg-rdprange,nsg,7.1,internetInboundRdp,true,non_compliant
+nsg-rdprange,nsg,7.2,internetInboundSsh,false,compliant
+nsg-ssh,nsg,7.1,internetInboundRdp,false,compliant
+nsg-ssh,nsg,7.2,internetInboundSsh,true,non_compliant
+nsg-sshmulti,nsg,7.1,internetInboundRdp,false,compliant
+nsg-sshmulti,nsg,7.2,internetInboundSsh,true,non_compliant
+lab-role-wildcard,role,5.4,wildcardActionsAtSubscription,true,non_compliant
+lab-role-readonly,role,5.4,wildcardActionsAtSubscription,false,compliant
+lab-role-storagewild,role,5.4,wildcardActionsAtSubscription,false,compliant

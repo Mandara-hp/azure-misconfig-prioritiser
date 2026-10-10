@@ -1,0 +1,8 @@
+rule_id,title,level,automated,object_type,property_checked,status,pdf_page,cis_policy_ids,note
+7.1,RDP access from the Internet is evaluated and restricted,1,yes,nsg,internetInboundRdp,active,216,22730e10-96f6-4aac-ad84-9383d35b5917,
+7.2,SSH access from the Internet is evaluated and restricted,1,yes,nsg,internetInboundSsh,active,220,22730e10-96f6-4aac-ad84-9383d35b5917,
+5.4,No custom subscription administrator roles exist,1,yes,role,wildcardActionsAtSubscription,active,105,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,
+5.7,Between 2 and 3 subscription owners,1,yes,role_assignment,,excluded,114,09024ccc-0c5f-475e-9457-b7c0d9ed487b;4f11b553-d42e-4e3a-89be-32ca364cad4c,needs additional owner identities; design never assigns roles (D064)
+5.3.3,Use of User Access Administrator role is restricted,,yes,role_assignment,,excluded,,,needs role assignments; design never assigns roles (D064)
+7.3,UDP access from the Internet is evaluated and restricted,,yes,nsg,,excluded,,,same mechanism as 7.1/7.2; no additional insight
+7.4,HTTP(S) access from the Internet is evaluated and restricted,,yes,nsg,,excluded,,,same mechanism as 7.1/7.2; no additional insight

@@ -1,0 +1,9 @@
+object,object_type,seeded_rules,design
+nsg-clean,nsg,,"Allow TCP 3389 and 22 from 10.0.0.0/8 only (false-positive trap: management ports, not from Internet)"
+nsg-rdp,nsg,7.1,"Allow TCP 3389 from * (basic case)"
+nsg-rdprange,nsg,7.1,"Allow TCP 3380-3400 from Internet service tag (port range + tag)"
+nsg-ssh,nsg,7.2,"Allow protocol * port 22 from 0.0.0.0/0 (protocol Any)"
+nsg-sshmulti,nsg,7.2,"Allow TCP ports [443, 22] from [198.51.100.0/24, 0.0.0.0/0] (plural fields)"
+lab-role-wildcard,role,5.4,"Custom role, actions *, assignable at subscription; never assigned (basic case)"
+lab-role-readonly,role,,"Custom role, actions Microsoft.Storage/storageAccounts/read, assignable at subscription; never assigned (control)"
+lab-role-storagewild,role,,"Custom role, actions Microsoft.Storage/*, assignable at subscription; never assigned (false-positive trap: not full wildcard)"
