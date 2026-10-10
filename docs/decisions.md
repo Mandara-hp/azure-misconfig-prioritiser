@@ -280,3 +280,9 @@ Change: nsg-sshmulti keeps the plural-field test through destinationPortRanges [
 ## D068 | 2026-10-10 | Extension deployed: lab-ext-network-v1 (5 NSGs, unattached) and lab-ext-iam-v1 (3 custom roles, never assigned)
 IAM deployment ran although the network deployment had failed, because a grep pipe masked the failed exit status (second chaining flaw; harmless - IAM deployment was intended). Prevention: no pipes on deployment commands.
 Custom role definitions became visible in az role definition list only after a short replication delay (~5 min).
+
+## D069 | 2026-10-10 | Extension lab verified 13/13 by independent CLI verifier; ground truth frozen (groundtruth-v3)
+tools/verify_ext.py (Azure CLI, independent of azprio's SDK code) evaluates CIS v6.0.0 7.1/7.2 (Allow, Inbound, TCP or *, port/range/* /empty, Internet sources incl. /0; singular else plural fields) and 5.4 (actions contain * with a subscription assignable scope).
+Result: 13/13 rows match, 0 problems; both false-positive traps (nsg-clean, lab-role-storagewild) evaluate compliant.
+Ethics invariants hold: all 5 NSGs unattached; all 3 lab roles have zero assignments (matched by role definition GUID; name-based lookup in the CLI failed right after role creation and was replaced). No other NSGs or custom roles exist in scope.
+Tag groundtruth-v3 placed before any extension scan or prediction. Work paused for CW1 submission (due 12 Oct); no scanner to be run on the extension before predictions are pre-registered (N4).
