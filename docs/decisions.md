@@ -249,3 +249,10 @@ raw/ (Prowler OCSF/CSV, Defender assessments and catalogue snapshots; contains s
 SHA-256: da74184bb44987d17d39027fc6349144d637c06adad84f64cfe129b383ec43e8
 Verification: copy re-downloaded from OneDrive on 2026-10-10 has the identical SHA-256, so the backup is byte-identical to the original.
 Reason: handbook s4.1 (secure backup, retain own copy); raw evidence cannot be regenerated after lab/credit expiry.
+
+## D062 | 2026-10-10 | Unit tests added for evaluation tooling and collector data minimisation
+tests/test_evaluation_tools.py (14 tests): effort formula incl. protocol value 12.25 for a flat list of 13 with 7 priority items; the six concordance cases of ranking-protocol-v1; tool-item mapping; score.py end to end on synthetic findings (TP7/FP0/FN0/TN49; one miss + one false positive; unmapped checks never counted as FP).
+tests/test_collect.py (1 test): collector keeps only whitelisted fields; resource IDs containing /subscriptions/ and IP rules are dropped (D042).
+Total 43 tests pass. Synthetic inputs only; no committed result touched.
+
+## D063 | 2026-10-10 | README reproduction steps extended with Defender snapshot and normalisation

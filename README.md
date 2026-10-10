@@ -76,8 +76,13 @@ python -m azprio scan --subscription "$SUB" --resource-group rg-misconfig-lab --
 prowler azure --az-cli-auth --service storage --output-formats json-ocsf csv \
   --output-directory raw/prowler --output-filename prowler_storage_RUNID --ignore-exit-code-3
 python tools/normalize_prowler.py raw/prowler/prowler_storage_RUNID.ocsf.json
+# Defender for Cloud (free tier): only after every lab account shows assessments (can take up to ~1 day)
+mkdir -p raw/defender
+PYTHONWARNINGS=ignore az security assessment list -o json > raw/defender/defender_assessments_RUNID.json
+PYTHONWARNINGS=ignore az security assessment-metadata list -o json > raw/defender/defender_metadata_RUNID.json
+python tools/normalize_defender.py raw/defender/defender_assessments_RUNID.json
 python tools/score.py results/azprio/<run>_azprio_normalized.csv evaluation/mapping_azprio.csv check_id
-python tools/rank_eval.py <azprio_normalized.csv> <azprio_snapshot.json> <prowler_normalized.csv>
+python tools/rank_eval.py <azprio_normalized.csv> <azprio_snapshot.json> <prowler_normalized.csv> [<defender_normalized.csv>]
 ```
 
 Cost: the lab holds empty storage accounts only (negligible cost). Teardown removes every lab resource and **cannot be undone**: `az group delete --name rg-misconfig-lab`.
