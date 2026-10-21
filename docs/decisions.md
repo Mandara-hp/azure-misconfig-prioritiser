@@ -350,3 +350,6 @@ Plan: keep lab until supervisor responds to results; teardown by 28 Oct (resourc
 ## D082 | 2026-10-21 | Supervision log created; proposal passed; teardown timing adjusted
 docs/supervision_log.md created: supervisor email and student reply, both 2026-10-20 (dates from the original emails). CW1 proposal result released 2026-10-20: passed.
 Teardown deadline moved from 28 Oct (D081) to 31 Oct at the latest, so the supervisor can respond while the lab exists; credit expires 4 Nov 2026; cost to date < GBP 0.01.
+
+## D083 | 2026-10-21 | Timeline and ethics note for write-up
+Ethics approval 2026-10-05; first lab deployment 2026-10-08; storage results frozen 2026-10-09 (results-v1), i.e. before CW1 submission (2026-10-12) and result (2026-10-20). Extension 2026-10-10 to 2026-10-21 (within approved scope, D064).

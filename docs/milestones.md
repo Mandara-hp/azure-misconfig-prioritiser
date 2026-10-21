@@ -1,0 +1,18 @@
+# Milestones and acceptance criteria
+
+Completed milestones are git tags; dates are tag dates (`git for-each-ref --sort=taggerdate refs/tags`). Planned milestones state their acceptance criterion in advance.
+
+| # | Phase | Date | Acceptance criterion | Evidence |
+|---|---|---|---|---|
+| 0 | Ethics approval | 2026-10-05 | Approval granted before any lab deployment (first deployment 2026-10-08) | approval record (OneDrive `ethics/`) |
+| 1 | Storage detection ground truth | 2026-10-08 | Lab deployed; independent Azure CLI verifier confirms all 56 (account, rule) pairs match the register before any scan | tag `groundtruth-v1`; `results/verification/2026-10-08_lab-v1_verification.txt` |
+| 2 | Detection protocol | 2026-10-08 | Metrics, comparator mappings and predictions frozen before any scan | tag `evaluation-protocol-v1`; `evaluation/protocol.md` |
+| 3 | Ranking ground truth | 2026-10-08 | 3 combined accounts, 21 pairs, 6 dominance pairs; verifier 21/21 | tag `groundtruth-v2`; `results/verification/2026-10-08_lab-ranking-v1_verification.txt` |
+| 4 | Ranking protocol | 2026-10-08 | Ranking metrics and predictions frozen before any ranking result | tag `ranking-protocol-v1` |
+| 5 | Storage results | 2026-10-09 | All three tools scored by `tools/score.py`; ranking evaluated; every outcome compared with its prediction | tag `results-v1`; `results/` |
+| 6 | Network/IAM ground truth | 2026-10-10 | 8 objects, 13 pairs, 5 seeded; verifier 13/13; NSGs unattached, roles never assigned | tag `groundtruth-v3`; `results/verification/2026-10-10_lab-ext-v1_verification.txt` |
+| 7 | Extension protocol | 2026-10-21 | Mappings and predictions frozen (from tool source and catalogue analysis) before any extension scan | tag `evaluation-protocol-ext-v1`; `evaluation/protocol_ext.md` |
+| 8 | Extension results | 2026-10-21 | All measures scored against frozen register; storage results reproduced byte-for-byte after code change; 65 tests pass | tag `results-v2`; `results/ext/` |
+| 9 | Results to supervisor | planned w/c 2026-10-26 | Email sent; row added to `docs/supervision_log.md` | supervision log |
+| 10 | Lab teardown | planned by 2026-10-31 | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles | decisions log |
+| 11 | Dissertation draft | planned (date to be set once CW2 deadline confirmed) | All chapters drafted; every result cites a tag or results file | report |
