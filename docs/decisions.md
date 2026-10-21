@@ -293,3 +293,12 @@ Network checks: port equal to or range including 3389/22; protocol TCP/Tcp/*; so
 network_service.py (line 44) copies only destination_port_range into its SecurityRule model; destinationPortRanges is never loaded. Consequence: nsg-sshmulti (ports only in the plural list) is expected to PASS -> mapping/loader defect analogous to D028.
 IAM check: FAIL if any action is exactly "*" and any assignable scope matches ^/.* (broader than CIS's subscription scope; not exercised by lab). Microsoft.Storage/* does not match.
 Prediction to be frozen in the extension protocol: Prowler TP 4, FN 1 (nsg-sshmulti 7.2), FP 0, TN 8.
+
+## D071 | 2026-10-21 | Defender catalogue analysis for extension rules (configuration only; no results read)
+Policy 22730e10 "Management ports should be closed on your virtual machines": in default MCSB assignment, effect AuditIfNotExists, rule scoped to Microsoft.Compute/virtualMachines (and classic VMs). Lab has no VMs and NSGs are unattached, so no evaluation of lab NSGs is expected.
+Policy a451c1ef "Audit usage of custom RBAC roles": in default MCSB assignment, effect Audit; rule = type is roleDefinitions AND role type is CustomRole (no condition on actions or scope), so it would flag every custom role. No Defender recommendation is linked to it; results appear only in Azure Policy compliance.
+Re-authentication needed (AADSTS50132, session expired); subscription confirmed Enabled.
+
+## D072 | 2026-10-21 | Extension protocol frozen (evaluation/protocol_ext.md, tag evaluation-protocol-ext-v1)
+Mappings: mapping_prowler_ext.csv, mapping_defender_ext.csv, mapping_azprio_ext.csv. Defender primary measure = recommendations (as storage); secondary = Azure Policy state of a451c1ef, reported separately.
+Predictions: Prowler TP4 FN1 FP0 TN8; Defender primary TP0 FN5 FP0 TN8; Defender secondary (5.4) TP1 FP2; azprio TP5 FN0 FP0 TN8 (circularity caveat).

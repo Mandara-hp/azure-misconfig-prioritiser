@@ -1,0 +1,4 @@
+rule_id,tool,tool_config,recommendation,policy_id,in_assigned_initiative,effect,covered,note
+7.1,defender_free,MCSB default assignment,Management ports should be closed on your virtual machines,22730e10-96f6-4aac-ad84-9383d35b5917,yes,AuditIfNotExists,no,policy scoped to virtual machines; lab NSGs unattached
+7.2,defender_free,MCSB default assignment,Management ports should be closed on your virtual machines,22730e10-96f6-4aac-ad84-9383d35b5917,yes,AuditIfNotExists,no,policy scoped to virtual machines; lab NSGs unattached
+5.4,defender_free,MCSB default assignment,,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,yes,Audit,no,no linked recommendation; policy state measured as secondary

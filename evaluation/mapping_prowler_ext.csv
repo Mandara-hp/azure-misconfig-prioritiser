@@ -1,0 +1,4 @@
+rule_id,tool,tool_version,check_id,mapping_source,note
+7.1,prowler,5.44.0,network_rdp_internet_access_restricted,prowler cis_6.0_azure.json,
+7.2,prowler,5.44.0,network_ssh_internet_access_restricted,prowler cis_6.0_azure.json,reads destination_port_range only (D070)
+5.4,prowler,5.44.0,iam_subscription_roles_owner_custom_not_created,prowler cis_6.0_azure.json,

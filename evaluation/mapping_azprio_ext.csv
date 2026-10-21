@@ -1,0 +1,4 @@
+rule_id,tool,check_id,note
+7.1,azprio,7.1,native CIS rule ID (identity mapping per protocol)
+7.2,azprio,7.2,native CIS rule ID (identity mapping per protocol)
+5.4,azprio,5.4,native CIS rule ID (identity mapping per protocol)
