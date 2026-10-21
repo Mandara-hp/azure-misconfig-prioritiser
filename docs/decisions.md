@@ -333,3 +333,7 @@ Out of scope, not scored: Prowler iam_custom_role_has_permissions_to_administer_
 raw/ext (git-ignored; contains subscription identifiers) archived as azprio_raw_ext_20261021.tar.gz (29 KB, 12 entries: azprio, Prowler, Defender runs of D074-D076).
 SHA-256 38b23e1b6c8491fcb1144af567f6b6675b80d47313b968b1eeda0de87d2f20fd.
 Uploaded via browser to university OneDrive MSc-Project-data/raw (Private, alongside D061 backup); re-downloaded copy verified byte-identical by checksum. Code remains on local disk + GitHub only.
+
+## D079 | 2026-10-21 | Out-of-scope Prowler check explained (iam_custom_role_has_permissions_to_administer_resource_locks)
+FAIL on lab-role-wildcard, -storagewild, -readonly (results/ext prowler normalised file). Source (5.44.0): FAIL = custom role has no action matching ^Microsoft.Authorization/locks/.* ; i.e. a "lock-admin role should exist" hygiene check, not an over-privilege check. Not related to CIS 5.4; strict-mapping exclusion confirmed appropriate.
+Observations for discussion: (1) literal regex on action strings, so the "*" role is reported as lacking lock permissions although "*" grants them (same class of weakness as D070: raw text, not Azure semantics); (2) loop breaks after the first role with lock permissions, so later roles go unreported (code-reading only; not exercised by lab).
