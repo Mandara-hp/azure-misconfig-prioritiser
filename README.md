@@ -28,6 +28,10 @@ The project builds a small Azure lab with deliberately seeded misconfigurations 
 | `evaluation-protocol-v1` | Detection protocol, comparator mappings and pre-registered detection predictions |
 | `groundtruth-v2` | Ranking set (3 combined accounts, 21 pairs, 6 dominance pairs), verified 21/21 |
 | `ranking-protocol-v1` | Ranking protocol and pre-registered ranking predictions |
+| `results-v1` | Storage detection and ranking results |
+| `groundtruth-v3` | Network/IAM extension lab and register (5 NSGs, 3 custom roles, 13 pairs), verified 13/13 |
+| `evaluation-protocol-ext-v1` | Extension protocol, comparator mappings and pre-registered predictions |
+| `results-v2` | Extension detection results |
 
 ## Results so far
 
@@ -52,6 +56,17 @@ Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-09_ranking_
 | Defender for Cloud free (severity, 21 FAIL findings) | 0.250 | incomplete: 3 of 7 reported |
 
 Sensitivity: azprio effort over 1000 random weight sets: median 11.00, min 7.00, max 13.00. Context-aware ordering is robust to weights; the effort advantage over the defect-count baseline is not (decision D050).
+
+Network/IAM extension (13 (object, rule) pairs, 5 seeded; CIS 7.1, 7.2, 5.4; detection only; protocol `evaluation-protocol-ext-v1`):
+
+| Tool | TP | FP | FN | TN | Precision | Recall | Evidence |
+|---|---|---|---|---|---|---|---|
+| azprio 0.1.0 | 5 | 0 | 0 | 8 | 5/5 | 5/5 | `results/ext/20261021T170523Z_azprio_score.txt` |
+| Prowler 5.44.0 | 4 | 0 | 1 | 8 | 4/4 | 4/5 | `results/ext/20261021T170703Z_prowler_score.txt` |
+| Defender for Cloud (free), recommendations | 0 | 0 | 5 | 8 | n/a | 0/5 | `results/ext/20261021T170845Z_defender_score.txt` |
+| Defender for Cloud (free), Azure Policy a451c1ef (secondary; 5.4 rows only) | 1 | 2 | 0 | 0 | 1/3 | 1/1 | `results/ext/20261021T170845Z_defender-policy_score.txt` |
+
+All four outcomes equal the predictions frozen before any extension scan (D072). Prowler's miss (`nsg-sshmulti`: SSH open to the Internet via a port list) was predicted from its source: the loader never reads `destinationPortRanges` (D070). Defender's management-ports recommendation evaluates virtual machines only, so unattached NSGs are not assessed; no recommendation covers 5.4, and the custom-role policy flags every custom role (D071, D076). Extension figure: `python tools/make_figures_ext.py`.
 
 Figures for the report (`figures/`) are generated from the frozen result files with `python tools/make_figures.py` (requires matplotlib; numbers are printed for checking).
 
@@ -86,6 +101,27 @@ python tools/rank_eval.py <azprio_normalized.csv> <azprio_snapshot.json> <prowle
 ```
 
 Cost: the lab holds empty storage accounts only (negligible cost). Teardown removes every lab resource and **cannot be undone**: `az group delete --name rg-misconfig-lab`.
+
+### Network/IAM extension (`results-v2`)
+
+Deploy `lab/ext_network.bicep` (resource group) and `lab/ext_iam.bicep` (subscription scope) as in decision D068, then:
+
+```bash
+python tools/verify_ext.py      # independent CLI verification, expect 13/13
+python tools/scan_ext.py        # azprio, read-only -> raw/ext/azprio_<run>/
+prowler azure --az-cli-auth --service network iam --output-formats json-ocsf csv \
+  --output-directory raw/ext/prowler --output-filename prowler_ext_RUNID --ignore-exit-code-3
+# Defender (decision D076): az security assessment list, az policy state list (policy a451c1ef) and
+# az role definition list --custom-role-only true, saved under raw/ext/defender_<run>/
+python tools/normalize_ext.py --azprio raw/ext/azprio_<run>/findings_ext.csv \
+  --prowler raw/ext/prowler/prowler_ext_RUNID.ocsf.json --defender raw/ext/defender_<run>
+python tools/score.py results/ext/<run>_prowler_normalized.csv evaluation/mapping_prowler_ext.csv check_id \
+  --register groundtruth/register_ext.csv --protocol evaluation-protocol-ext-v1
+# Defender secondary: <run>_defender-policy_normalized.csv, key policy_id, add --rules 5.4
+python tools/make_figures_ext.py
+```
+
+Teardown: deleting the resource group does not remove the three subscription-scope custom roles; delete them explicitly.
 
 ## Data handling and ethics
 

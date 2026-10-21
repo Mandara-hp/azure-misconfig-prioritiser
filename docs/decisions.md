@@ -337,3 +337,7 @@ Uploaded via browser to university OneDrive MSc-Project-data/raw (Private, along
 ## D079 | 2026-10-21 | Out-of-scope Prowler check explained (iam_custom_role_has_permissions_to_administer_resource_locks)
 FAIL on lab-role-wildcard, -storagewild, -readonly (results/ext prowler normalised file). Source (5.44.0): FAIL = custom role has no action matching ^Microsoft.Authorization/locks/.* ; i.e. a "lock-admin role should exist" hygiene check, not an over-privilege check. Not related to CIS 5.4; strict-mapping exclusion confirmed appropriate.
 Observations for discussion: (1) literal regex on action strings, so the "*" role is reported as lacking lock permissions although "*" grants them (same class of weakness as D070: raw text, not Azure semantics); (2) loop breaks after the first role with lock permissions, so later roles go unreported (code-reading only; not exercised by lab).
+
+## D080 | 2026-10-21 | Extension figure and README (N7)
+tools/make_figures_ext.py: new script (make_figures.py untouched, so storage PNGs unchanged); reads committed results/ext/*_scored_pairs.csv; writes figures/fig_detection_ext.png (recall/precision per measure; Defender policy labelled as 5.4-only, n=3; precision n/a where TP+FP=0). Printed counts equal results-v2.
+README: milestones table completed (results-v1, groundtruth-v3, evaluation-protocol-ext-v1, results-v2); extension results table + explanation; extension reproduction commands (only commands actually run; deployment refers to D068); teardown note on subscription-scope custom roles.
