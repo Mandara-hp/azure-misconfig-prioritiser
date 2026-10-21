@@ -9,7 +9,7 @@ Detection accuracy (RQ1) and prioritisation effectiveness (RQ2) are evaluated se
 | Precision | TP / (TP + FP) | (account, rule) pair; (object, rule) pair for extension | Prowler 5.44.0; Defender for Cloud free (MCSB) | `evaluation-protocol-v1`; `evaluation-protocol-ext-v1` | `results/*/..._score.txt`; `results/ext/` |
 | Recall | TP / (TP + FN) | as above | as above | as above | as above |
 | False-positive rate | FP / (FP + TN) | as above | as above | as above | as above |
-| Prediction agreement | Observed TP/FP/FN/TN equal to pre-registered prediction (yes/no, deviations explained) | per tool | as above | protocol files | decisions log D031 (storage), D072-D077 (extension) |
+| Prediction agreement | Observed TP/FP/FN/TN equal to pre-registered prediction (yes/no, deviations explained) | per tool | as above | protocol files | storage: Prowler D028 -> D031, Defender D029 -> D053, azprio D040 -> D041, ranking D050; extension: predictions D070-D072 -> results D074-D077 |
 
 Classification rule (tools/score.py): a pair is flagged if and only if a check mapped to that rule reports FAIL for that object; unmapped checks are out of scope and never count as FP.
 Scale: storage 56 pairs (7 seeded); extension 13 pairs (5 seeded); Defender secondary (Azure Policy) on 3 rule-5.4 pairs, reported separately.
