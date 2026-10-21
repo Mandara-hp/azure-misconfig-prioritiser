@@ -1,0 +1,14 @@
+run_id,tool,check_id,account,status,severity,join_method
+20261021T170523Z,azprio,7.1,nsg-clean,PASS,,name
+20261021T170523Z,azprio,7.2,nsg-clean,PASS,,name
+20261021T170523Z,azprio,7.1,nsg-rdp,FAIL,,name
+20261021T170523Z,azprio,7.2,nsg-rdp,PASS,,name
+20261021T170523Z,azprio,7.1,nsg-rdprange,FAIL,,name
+20261021T170523Z,azprio,7.2,nsg-rdprange,PASS,,name
+20261021T170523Z,azprio,7.1,nsg-ssh,PASS,,name
+20261021T170523Z,azprio,7.2,nsg-ssh,FAIL,,name
+20261021T170523Z,azprio,7.1,nsg-sshmulti,PASS,,name
+20261021T170523Z,azprio,7.2,nsg-sshmulti,FAIL,,name
+20261021T170523Z,azprio,5.4,lab-role-readonly,PASS,,name
+20261021T170523Z,azprio,5.4,lab-role-storagewild,PASS,,name
+20261021T170523Z,azprio,5.4,lab-role-wildcard,FAIL,,name

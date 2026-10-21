@@ -1,0 +1,4 @@
+account,rule_id,expected_state,mapped_checks,tool_results,classification
+lab-role-wildcard,5.4,non_compliant,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,FAIL,TP
+lab-role-readonly,5.4,compliant,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,FAIL,FP
+lab-role-storagewild,5.4,compliant,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,FAIL,FP

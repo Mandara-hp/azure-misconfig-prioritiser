@@ -1,0 +1,12 @@
+Score: 20261021T170845Z_defender-policy | mapping mapping_defender_ext.csv (key: policy_id) | protocol evaluation-protocol-ext-v1 | rules 5.4
+TP=1 FP=2 FN=0 TN=0 (total 3)
+precision 1/3 = 33.3% | recall 1/1 = 100.0% | false-positive rate 2/2 = 100.0%
+
+Missed seeded pairs (FN):
+False positives (FP):
+  lab-role-readonly 5.4 via a451c1ef-c6ca-483d-87ed-f49761e3ffb5
+  lab-role-storagewild 5.4 via a451c1ef-c6ca-483d-87ed-f49761e3ffb5
+Rules with no mapped check (not covered): 0 pairs
+Mapped but no result (not evaluated): none
+
+Out-of-scope FAILs (not scored): check -> accounts failing

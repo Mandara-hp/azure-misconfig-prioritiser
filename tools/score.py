@@ -8,10 +8,12 @@ Implements evaluation/protocol.md (tag evaluation-protocol-v1):
   adjacent (operational proxy for "caused by the seeded defect").
 
 Usage: python tools/score.py <normalized.csv> <mapping.csv> <mapping key column>
+         [--register CSV] [--protocol LABEL] [--rules 5.4,...]
+Defaults reproduce the storage evaluation (register.csv, evaluation-protocol-v1, all rules).
 """
 
+import argparse
 import csv
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -30,8 +32,19 @@ def ratio(n: int, d: int) -> str:
 
 
 def main() -> None:
-    norm_path, map_path, key = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
-    findings, register, mapping = read(norm_path), read(REGISTER), read(map_path)
+    p = argparse.ArgumentParser(description="Score normalised findings against a frozen register.")
+    p.add_argument("normalized", type=Path)
+    p.add_argument("mapping", type=Path)
+    p.add_argument("key")
+    p.add_argument("--register", type=Path, default=REGISTER)
+    p.add_argument("--protocol", default="evaluation-protocol-v1")
+    p.add_argument("--rules", default="", help="comma-separated rule IDs to score (default: all)")
+    a = p.parse_args()
+    norm_path, map_path, key = a.normalized, a.mapping, a.key
+    rules = {x.strip() for x in a.rules.split(",") if x.strip()}
+    register = [r for r in read(a.register) if not rules or r["rule_id"] in rules]
+    findings, mapping = read(norm_path), read(map_path)
+    tag = f" | protocol {a.protocol}" + (f" | rules {','.join(sorted(rules))}" if rules else "")
 
     rule_checks: dict[str, set[str]] = defaultdict(set)
     for m in mapping:
@@ -87,7 +100,7 @@ def main() -> None:
         if p["classification"] == "FP"
     ]
     lines = [
-        f"Score: {stem} | mapping {map_path.name} (key: {key}) | protocol evaluation-protocol-v1",
+        f"Score: {stem} | mapping {map_path.name} (key: {key}){tag}",
         f"TP={tp} FP={fp} FN={fn} TN={tn} (total {sum(counts.values())})",
         f"precision {ratio(tp, tp + fp)} | recall {ratio(tp, tp + fn)} | false-positive rate {ratio(fp, fp + tn)}",
         "",

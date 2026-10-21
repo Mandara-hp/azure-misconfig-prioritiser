@@ -322,3 +322,9 @@ Snapshot defender_20261021T170845Z (raw/ext/defender_20261021T170845Z/{assessmen
 Primary: 82 assessments in subscription; 0 on NSGs, role definitions, or "Management ports" -> TP0 FN5 FP0 TN8 = frozen prediction (policy 22730e10 VM-scoped; NSGs unattached).
 Secondary (reported separately): policy a451c1ef states 3, all NonCompliant (lab-role-wildcard, -readonly, -storagewild; evaluated 2026-10-21T12:12Z) -> TP1 FP2 = frozen prediction (policy flags every custom role).
 Az CLI printed repeated "Discriminator source is absent" warnings for assessment list; JSON output complete (82 items).
+
+## D077 | 2026-10-21 | Extension scored; score.py generalised; tag results-v2
+tools/score.py: optional --register, --protocol, --rules (argparse); defaults = storage evaluation. Verified by re-scoring all three storage runs: git diff on results/ empty (results-v1 reproduced byte-for-byte).
+tools/normalize_ext.py: new normaliser for extension raw outputs (storage normalisers unchanged). Writes results/ext/*_normalized.csv; register_ext objects only; no subscription ID (checked by grep).
+Scores (evaluation-protocol-ext-v1, register_ext.csv, 13 pairs): azprio TP5 FP0 FN0 TN8; Prowler TP4 FP0 FN1 TN8 (FN nsg-sshmulti 7.2); Defender primary TP0 FP0 FN5 TN8 (10 NSG pairs mapped but not evaluated; 3 role pairs not covered); Defender secondary, 5.4 only, TP1 FP2 FN0 TN0. All equal to frozen predictions (D072).
+Out of scope, not scored: Prowler iam_custom_role_has_permissions_to_administer_resource_locks FAIL on 3/8 register objects.

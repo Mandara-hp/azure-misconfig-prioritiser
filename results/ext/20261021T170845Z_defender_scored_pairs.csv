@@ -1,0 +1,14 @@
+account,rule_id,expected_state,mapped_checks,tool_results,classification
+nsg-clean,7.1,compliant,Management ports should be closed on your virtual machines,-,TN
+nsg-clean,7.2,compliant,Management ports should be closed on your virtual machines,-,TN
+nsg-rdp,7.1,non_compliant,Management ports should be closed on your virtual machines,-,FN
+nsg-rdp,7.2,compliant,Management ports should be closed on your virtual machines,-,TN
+nsg-rdprange,7.1,non_compliant,Management ports should be closed on your virtual machines,-,FN
+nsg-rdprange,7.2,compliant,Management ports should be closed on your virtual machines,-,TN
+nsg-ssh,7.1,compliant,Management ports should be closed on your virtual machines,-,TN
+nsg-ssh,7.2,non_compliant,Management ports should be closed on your virtual machines,-,FN
+nsg-sshmulti,7.1,compliant,Management ports should be closed on your virtual machines,-,TN
+nsg-sshmulti,7.2,non_compliant,Management ports should be closed on your virtual machines,-,FN
+lab-role-wildcard,5.4,non_compliant,NONE,-,FN
+lab-role-readonly,5.4,compliant,NONE,-,TN
+lab-role-storagewild,5.4,compliant,NONE,-,TN

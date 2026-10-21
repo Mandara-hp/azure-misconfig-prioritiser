@@ -1,0 +1,11 @@
+Score: 20261021T170523Z_azprio | mapping mapping_azprio_ext.csv (key: check_id) | protocol evaluation-protocol-ext-v1
+TP=5 FP=0 FN=0 TN=8 (total 13)
+precision 5/5 = 100.0% | recall 5/5 = 100.0% | false-positive rate 0/8 = 0.0%
+
+Missed seeded pairs (FN):
+False positives (FP):
+  none
+Rules with no mapped check (not covered): 0 pairs
+Mapped but no result (not evaluated): none
+
+Out-of-scope FAILs (not scored): check -> accounts failing

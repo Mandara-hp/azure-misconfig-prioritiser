@@ -1,0 +1,14 @@
+account,rule_id,expected_state,mapped_checks,tool_results,classification
+nsg-clean,7.1,compliant,network_rdp_internet_access_restricted,PASS,TN
+nsg-clean,7.2,compliant,network_ssh_internet_access_restricted,PASS,TN
+nsg-rdp,7.1,non_compliant,network_rdp_internet_access_restricted,FAIL,TP
+nsg-rdp,7.2,compliant,network_ssh_internet_access_restricted,PASS,TN
+nsg-rdprange,7.1,non_compliant,network_rdp_internet_access_restricted,FAIL,TP
+nsg-rdprange,7.2,compliant,network_ssh_internet_access_restricted,PASS,TN
+nsg-ssh,7.1,compliant,network_rdp_internet_access_restricted,PASS,TN
+nsg-ssh,7.2,non_compliant,network_ssh_internet_access_restricted,FAIL,TP
+nsg-sshmulti,7.1,compliant,network_rdp_internet_access_restricted,PASS,TN
+nsg-sshmulti,7.2,non_compliant,network_ssh_internet_access_restricted,PASS,FN
+lab-role-wildcard,5.4,non_compliant,iam_subscription_roles_owner_custom_not_created,FAIL,TP
+lab-role-readonly,5.4,compliant,iam_subscription_roles_owner_custom_not_created,PASS,TN
+lab-role-storagewild,5.4,compliant,iam_subscription_roles_owner_custom_not_created,PASS,TN

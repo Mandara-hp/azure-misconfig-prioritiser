@@ -1,0 +1,16 @@
+Score: 20261021T170845Z_defender | mapping mapping_defender_ext.csv (key: recommendation) | protocol evaluation-protocol-ext-v1
+TP=0 FP=0 FN=5 TN=8 (total 13)
+precision 0/0 = n/a | recall 0/5 = 0.0% | false-positive rate 0/8 = 0.0%
+
+Missed seeded pairs (FN):
+  nsg-rdp 7.1 via Management ports should be closed on your virtual machines -> -
+  nsg-rdprange 7.1 via Management ports should be closed on your virtual machines -> -
+  nsg-ssh 7.2 via Management ports should be closed on your virtual machines -> -
+  nsg-sshmulti 7.2 via Management ports should be closed on your virtual machines -> -
+  lab-role-wildcard 5.4 via NONE -> -
+False positives (FP):
+  none
+Rules with no mapped check (not covered): 3 pairs
+Mapped but no result (not evaluated): nsg-clean 7.1, nsg-clean 7.2, nsg-rdp 7.1, nsg-rdp 7.2, nsg-rdprange 7.1, nsg-rdprange 7.2, nsg-ssh 7.1, nsg-ssh 7.2, nsg-sshmulti 7.1, nsg-sshmulti 7.2
+
+Out-of-scope FAILs (not scored): check -> accounts failing

@@ -1,0 +1,4 @@
+run_id,tool,check_id,account,status,severity,join_method
+20261021T170845Z,defender-policy,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,lab-role-wildcard,FAIL,,role GUID -> roleName
+20261021T170845Z,defender-policy,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,lab-role-readonly,FAIL,,role GUID -> roleName
+20261021T170845Z,defender-policy,a451c1ef-c6ca-483d-87ed-f49761e3ffb5,lab-role-storagewild,FAIL,,role GUID -> roleName

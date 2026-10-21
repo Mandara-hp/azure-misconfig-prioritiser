@@ -1,0 +1,13 @@
+Score: 20261021T170703Z_prowler | mapping mapping_prowler_ext.csv (key: check_id) | protocol evaluation-protocol-ext-v1
+TP=4 FP=0 FN=1 TN=8 (total 13)
+precision 4/4 = 100.0% | recall 4/5 = 80.0% | false-positive rate 0/8 = 0.0%
+
+Missed seeded pairs (FN):
+  nsg-sshmulti 7.2 via network_ssh_internet_access_restricted -> PASS
+False positives (FP):
+  none
+Rules with no mapped check (not covered): 0 pairs
+Mapped but no result (not evaluated): none
+
+Out-of-scope FAILs (not scored): check -> accounts failing
+  iam_custom_role_has_permissions_to_administer_resource_locks: 3/8
