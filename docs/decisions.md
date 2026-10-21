@@ -307,3 +307,8 @@ Predictions: Prowler TP4 FN1 FP0 TN8; Defender primary TP0 FN5 FP0 TN8; Defender
 src/azprio/rules_ext.py: CIS 7.1/7.2 (Allow, Inbound, TCP or *, port equal/range/*/empty, source */0.0.0.0/Internet/Any or ending /0; singular field if set, else plural list) and 5.4 ("*" in actions AND a subscription-kind assignable scope). Same semantics as tools/verify_ext.py.
 src/azprio/collect_ext.py: SDK shapes confirmed read-only (Step 85): network as_dict() nested "properties", camelCase; authorization as_dict() flat snake_case. Whitelisted fields only; assignable scopes reduced to kind (subscription/resource_group/...), so no subscription ID stored (D042).
 tests/test_rules_ext.py: 22 offline tests incl. lab model reproducing all 13 rows of frozen register_ext.csv, plural destinationPortRanges detection, storagewild trap. Total 65 tests pass; ruff clean.
+
+## D074 | 2026-10-21 | No scoring weights for extension; azprio extension scan
+Extension is detection only (protocol_ext.md, D065), so no weights were added for 7.1/7.2/5.4: they would be an untested design choice. Ranking remains evaluated on storage only.
+tools/scan_ext.py: read-only collect + evaluate; stops if any NSG is attached (D064); output under raw/ext (git-ignored, checked before run).
+Run 2026-10-21T17:05:23Z (raw/ext/azprio_2026-10-21T170523Z): 13 findings, 5 FAIL (7.1 nsg-rdp, 7.1 nsg-rdprange, 7.2 nsg-ssh, 7.2 nsg-sshmulti, 5.4 lab-role-wildcard). Matches frozen prediction TP5 FN0 FP0 TN8 (circularity caveat, D040). No other custom roles in subscription.
