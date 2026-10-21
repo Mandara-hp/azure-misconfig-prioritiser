@@ -328,3 +328,8 @@ tools/score.py: optional --register, --protocol, --rules (argparse); defaults = 
 tools/normalize_ext.py: new normaliser for extension raw outputs (storage normalisers unchanged). Writes results/ext/*_normalized.csv; register_ext objects only; no subscription ID (checked by grep).
 Scores (evaluation-protocol-ext-v1, register_ext.csv, 13 pairs): azprio TP5 FP0 FN0 TN8; Prowler TP4 FP0 FN1 TN8 (FN nsg-sshmulti 7.2); Defender primary TP0 FP0 FN5 TN8 (10 NSG pairs mapped but not evaluated; 3 role pairs not covered); Defender secondary, 5.4 only, TP1 FP2 FN0 TN0. All equal to frozen predictions (D072).
 Out of scope, not scored: Prowler iam_custom_role_has_permissions_to_administer_resource_locks FAIL on 3/8 register objects.
+
+## D078 | 2026-10-21 | Extension raw data backed up and verified
+raw/ext (git-ignored; contains subscription identifiers) archived as azprio_raw_ext_20261021.tar.gz (29 KB, 12 entries: azprio, Prowler, Defender runs of D074-D076).
+SHA-256 38b23e1b6c8491fcb1144af567f6b6675b80d47313b968b1eeda0de87d2f20fd.
+Uploaded via browser to university OneDrive MSc-Project-data/raw (Private, alongside D061 backup); re-downloaded copy verified byte-identical by checksum. Code remains on local disk + GitHub only.
