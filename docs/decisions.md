@@ -346,3 +346,7 @@ README: milestones table completed (results-v1, groundtruth-v3, evaluation-proto
 az resource list: 16 resources, all in rg-misconfig-lab (11 storage accounts: 8 detection + 3 ranking; 5 NSGs); no VMs, public IPs or workspaces. Custom roles (3, subscription scope) are not resources and are not listed.
 Portal: October cost < GBP 0.01 (Storage, uksouth, rg-misconfig-lab); credit remaining GBP 150.95; credit expires 4 November 2026.
 Plan: keep lab until supervisor responds to results; teardown by 28 Oct (resource group + explicit deletion of the 3 custom roles), leaving a one-week margin.
+
+## D082 | 2026-10-21 | Supervision log created; proposal passed; teardown timing adjusted
+docs/supervision_log.md created: supervisor email and student reply, both 2026-10-20 (dates from the original emails). CW1 proposal result released 2026-10-20: passed.
+Teardown deadline moved from 28 Oct (D081) to 31 Oct at the latest, so the supervisor can respond while the lab exists; credit expires 4 Nov 2026; cost to date < GBP 0.01.
