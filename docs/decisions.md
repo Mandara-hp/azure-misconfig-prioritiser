@@ -286,3 +286,10 @@ tools/verify_ext.py (Azure CLI, independent of azprio's SDK code) evaluates CIS 
 Result: 13/13 rows match, 0 problems; both false-positive traps (nsg-clean, lab-role-storagewild) evaluate compliant.
 Ethics invariants hold: all 5 NSGs unattached; all 3 lab roles have zero assignments (matched by role definition GUID; name-based lookup in the CLI failed right after role creation and was replaced). No other NSGs or custom roles exist in scope.
 Tag groundtruth-v3 placed before any extension scan or prediction. Work paused for CW1 submission (due 12 Oct); no scanner to be run on the extension before predictions are pre-registered (N4).
+
+## D070 | 2026-10-21 | Prowler 5.44.0 source analysis for extension rules (before any extension scan)
+Mapping (cis_6.0_azure.json): 7.1 -> network_rdp_internet_access_restricted; 7.2 -> network_ssh_internet_access_restricted; 5.4 -> iam_subscription_roles_owner_custom_not_created; 5.7 -> no check.
+Network checks: port equal to or range including 3389/22; protocol TCP/Tcp/*; source exactly Internet, *, 0.0.0.0/0; Allow + Inbound. Port "*"/empty, source "Any"/"0.0.0.0"/other /0, and plural fields are not handled.
+network_service.py (line 44) copies only destination_port_range into its SecurityRule model; destinationPortRanges is never loaded. Consequence: nsg-sshmulti (ports only in the plural list) is expected to PASS -> mapping/loader defect analogous to D028.
+IAM check: FAIL if any action is exactly "*" and any assignable scope matches ^/.* (broader than CIS's subscription scope; not exercised by lab). Microsoft.Storage/* does not match.
+Prediction to be frozen in the extension protocol: Prowler TP 4, FN 1 (nsg-sshmulti 7.2), FP 0, TN 8.
