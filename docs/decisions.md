@@ -316,3 +316,9 @@ Run 2026-10-21T17:05:23Z (raw/ext/azprio_2026-10-21T170523Z): 13 findings, 5 FAI
 ## D075 | 2026-10-21 | Prowler 5.44.0 extension scan
 Run 20261021T170703Z (raw/ext/prowler/prowler_ext_20261021T170703Z.{ocsf.json,csv}): same settings as the storage run (README), --service network iam; 14 checks, 29 findings. Mapped checks only (protocol_ext.md): FAIL 7.1 nsg-rdp, 7.1 nsg-rdprange, 7.2 nsg-ssh, 5.4 lab-role-wildcard; PASS on all other register pairs, including 7.2 nsg-sshmulti.
 Result TP4 FN1 FP0 TN8 = frozen prediction. FN on nsg-sshmulti confirms the D070 loader defect (plural destinationPortRanges never loaded): second Prowler mapping/loader defect after D028. Version banner offered 5.45.0; not upgraded (pinned).
+
+## D076 | 2026-10-21 | Defender for Cloud (free) extension snapshot
+Snapshot defender_20261021T170845Z (raw/ext/defender_20261021T170845Z/{assessments.json, policy_states_a451c1ef.json, custom_roles.json}).
+Primary: 82 assessments in subscription; 0 on NSGs, role definitions, or "Management ports" -> TP0 FN5 FP0 TN8 = frozen prediction (policy 22730e10 VM-scoped; NSGs unattached).
+Secondary (reported separately): policy a451c1ef states 3, all NonCompliant (lab-role-wildcard, -readonly, -storagewild; evaluated 2026-10-21T12:12Z) -> TP1 FP2 = frozen prediction (policy flags every custom role).
+Az CLI printed repeated "Discriminator source is absent" warnings for assessment list; JSON output complete (82 items).
