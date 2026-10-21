@@ -341,3 +341,8 @@ Observations for discussion: (1) literal regex on action strings, so the "*" rol
 ## D080 | 2026-10-21 | Extension figure and README (N7)
 tools/make_figures_ext.py: new script (make_figures.py untouched, so storage PNGs unchanged); reads committed results/ext/*_scored_pairs.csv; writes figures/fig_detection_ext.png (recall/precision per measure; Defender policy labelled as 5.4-only, n=3; precision n/a where TP+FP=0). Printed counts equal results-v2.
 README: milestones table completed (results-v1, groundtruth-v3, evaluation-protocol-ext-v1, results-v2); extension results table + explanation; extension reproduction commands (only commands actually run; deployment refers to D068); teardown note on subscription-scope custom roles.
+
+## D081 | 2026-10-21 | Cost check and credit expiry
+az resource list: 16 resources, all in rg-misconfig-lab (11 storage accounts: 8 detection + 3 ranking; 5 NSGs); no VMs, public IPs or workspaces. Custom roles (3, subscription scope) are not resources and are not listed.
+Portal: October cost < GBP 0.01 (Storage, uksouth, rg-misconfig-lab); credit remaining GBP 150.95; credit expires 4 November 2026.
+Plan: keep lab until supervisor responds to results; teardown by 28 Oct (resource group + explicit deletion of the 3 custom roles), leaving a one-week margin.
