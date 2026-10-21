@@ -302,3 +302,8 @@ Re-authentication needed (AADSTS50132, session expired); subscription confirmed 
 ## D072 | 2026-10-21 | Extension protocol frozen (evaluation/protocol_ext.md, tag evaluation-protocol-ext-v1)
 Mappings: mapping_prowler_ext.csv, mapping_defender_ext.csv, mapping_azprio_ext.csv. Defender primary measure = recommendations (as storage); secondary = Azure Policy state of a451c1ef, reported separately.
 Predictions: Prowler TP4 FN1 FP0 TN8; Defender primary TP0 FN5 FP0 TN8; Defender secondary (5.4) TP1 FP2; azprio TP5 FN0 FP0 TN8 (circularity caveat).
+
+## D073 | 2026-10-21 | azprio extension rules and collector (after protocol freeze, before any extension scan)
+src/azprio/rules_ext.py: CIS 7.1/7.2 (Allow, Inbound, TCP or *, port equal/range/*/empty, source */0.0.0.0/Internet/Any or ending /0; singular field if set, else plural list) and 5.4 ("*" in actions AND a subscription-kind assignable scope). Same semantics as tools/verify_ext.py.
+src/azprio/collect_ext.py: SDK shapes confirmed read-only (Step 85): network as_dict() nested "properties", camelCase; authorization as_dict() flat snake_case. Whitelisted fields only; assignable scopes reduced to kind (subscription/resource_group/...), so no subscription ID stored (D042).
+tests/test_rules_ext.py: 22 offline tests incl. lab model reproducing all 13 rows of frozen register_ext.csv, plural destinationPortRanges detection, storagewild trap. Total 65 tests pass; ruff clean.
