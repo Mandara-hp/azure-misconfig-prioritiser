@@ -372,3 +372,8 @@ Consequences: (1) NSG defect is NOT a novel finding; dissertation cites #12854/#
 Filed from GitHub account Mandara-hp on 2026-10-23: "Azure CIS 9.2.1 (blob soft delete) is evaluated using container soft delete". Contents: reproduction, expected FAIL vs actual PASS, root cause at main 669df91 (cis_6.0 maps one check to 9.2.1 and 9.2.2; only container_delete_retention_policy collected), suggested fix; links #11099/#11334 (same pattern, different requirement) and #7047/#7060 (unrelated). No identifiers included. Status at filing: bug, needs-triage.
 Prior searches (tracker): "azure soft delete", "9.2.1 azure", "blob soft delete" - no existing report of this defect.
 NSG defect not filed (already reported: #12854, #12946; fix PR #12866) - see D085.
+
+## D087 | 2026-10-23 | Teardown script prepared (not executed)
+tools/teardown.py: default dry run; --execute requires typing the resource group name; deletes the 3 lab custom roles (exact names, CustomRole, refuses if any assignment), the subscription deployment record lab-ext-iam-v1, then rg-misconfig-lab; re-runs the checks as verification.
+Dry run 2026-10-23: rg-misconfig-lab EXISTS (16 resources); lab-role-wildcard, -storagewild, -readonly each 0 assignments; deployment record lab-ext-iam-v1 present. Nothing deleted.
+Execution planned after supervisor feedback, by 31 Oct at the latest (D082).
