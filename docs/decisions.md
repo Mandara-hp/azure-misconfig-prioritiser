@@ -353,3 +353,9 @@ Teardown deadline moved from 28 Oct (D081) to 31 Oct at the latest, so the super
 
 ## D083 | 2026-10-21 | Timeline and ethics note for write-up
 Ethics approval 2026-10-05; first lab deployment 2026-10-08; storage results frozen 2026-10-09 (results-v1), i.e. before CW1 submission (2026-10-12) and result (2026-10-20). Extension 2026-10-10 to 2026-10-21 (within approved scope, D064).
+
+## D084 | 2026-10-23 | Upstream check: both Prowler defects persist on main branch
+Checked prowler-cloud/prowler main at commit 669df91 (2026-10-23; dev version 5.46.0), source only.
+9.2.1: cis_6.0_azure.json maps storage_ensure_soft_delete_is_enabled to both 9.2.1 (blobs) and 9.2.2 (containers); storage_service.py reads only container_delete_retention_policy, never the blob delete_retention_policy, so 9.2.1 is evaluated as 9.2.2 (refines D028).
+7.1/7.2: network_service.py still loads only destination_port_range and source_address_prefix; plural destinationPortRanges / sourceAddressPrefixes never loaded (D070).
+No existing GitHub issue found by web search (not conclusive). Decision: no Prowler 5.45.0 re-run (source evidence sufficient; avoids second install beside pinned 5.44.0). Next: student to file two issues after checking the tracker.
