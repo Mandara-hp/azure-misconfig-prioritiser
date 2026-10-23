@@ -43,7 +43,7 @@ Detection (56 (account, rule) pairs; scored by `tools/score.py`):
 | Prowler 5.44.0 | 6 | 0 | 1 | 49 | 6/6 | 6/7 | `results/prowler/20261008T133942Z_prowler_score.txt` |
 | Defender for Cloud (free, MCSB 57.60.0) | 3 | 0 | 4 | 49 | 3/3 | 3/7 | `results/defender/20261009T115220Z_defender_score.txt` |
 
-Prowler's single miss (CIS 9.2.1) was predicted from its source code before the scan: its check reads container soft delete instead of blob soft delete (decisions D028, D031).
+Prowler's single miss (CIS 9.2.1) was predicted from its source code before the scan: its check reads container soft delete instead of blob soft delete (decisions D028, D031). Reported upstream by the author as prowler-cloud/prowler#13137 (D086).
 
 Ranking (11 accounts; `tools/rank_eval.py`; `results/ranking/2026-10-09_ranking_eval.txt`):
 
@@ -66,7 +66,7 @@ Network/IAM extension (13 (object, rule) pairs, 5 seeded; CIS 7.1, 7.2, 5.4; det
 | Defender for Cloud (free), recommendations | 0 | 0 | 5 | 8 | n/a | 0/5 | `results/ext/20261021T170845Z_defender_score.txt` |
 | Defender for Cloud (free), Azure Policy a451c1ef (secondary; 5.4 rows only) | 1 | 2 | 0 | 0 | 1/3 | 1/1 | `results/ext/20261021T170845Z_defender-policy_score.txt` |
 
-All four outcomes equal the predictions frozen before any extension scan (D072). Prowler's miss (`nsg-sshmulti`: SSH open to the Internet via a port list) was predicted from its source: the loader never reads `destinationPortRanges` (D070). Defender's management-ports recommendation evaluates virtual machines only, so unattached NSGs are not assessed; no recommendation covers 5.4, and the custom-role policy flags every custom role (D071, D076). Extension figure: `python tools/make_figures_ext.py`.
+All four outcomes equal the predictions frozen before any extension scan (D072). Prowler's miss (`nsg-sshmulti`: SSH open to the Internet via a port list) was predicted from its source: the loader never reads `destinationPortRanges` (D070). This defect had already been reported independently upstream (prowler-cloud/prowler#12854, fix proposed in #12866; D085); this project's contribution is the pre-registered prediction and its empirical confirmation. Defender's management-ports recommendation evaluates virtual machines only, so unattached NSGs are not assessed; no recommendation covers 5.4, and the custom-role policy flags every custom role (D071, D076). Extension figure: `python tools/make_figures_ext.py`.
 
 Figures for the report (`figures/`) are generated from the frozen result files with `python tools/make_figures.py` (requires matplotlib; numbers are printed for checking).
 
