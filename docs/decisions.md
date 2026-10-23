@@ -367,3 +367,8 @@ GitHub search of prowler-cloud/prowler issues (2026-10-23):
 - Context of #12854: controlled fault-injection evaluation of Prowler against BSI C5 on Azure (bachelor thesis, HAW Hamburg) = closely related work.
 - #7047 (closed 2025-02-27, fixed by PR #7060 in 5.8.0): crash on FileStorage accounts; unrelated to blob vs container soft delete.
 Consequences: (1) NSG defect is NOT a novel finding; dissertation cites #12854/#12946/#12866 and claims only independent, pre-registered prediction and empirical confirmation; no duplicate issue filed. (2) Research gap narrowed: not "first controlled evaluation of Prowler on Azure"; contribution = pre-registered source-based predictions, multi-tool comparison (Prowler, Defender), CIS v6.0.0, prioritisation evaluation. (3) 9.2.1 blob-vs-container defect appears unreported; student to file it.
+
+## D086 | 2026-10-23 | Reported 9.2.1 defect upstream: prowler-cloud/prowler#13137
+Filed from GitHub account Mandara-hp on 2026-10-23: "Azure CIS 9.2.1 (blob soft delete) is evaluated using container soft delete". Contents: reproduction, expected FAIL vs actual PASS, root cause at main 669df91 (cis_6.0 maps one check to 9.2.1 and 9.2.2; only container_delete_retention_policy collected), suggested fix; links #11099/#11334 (same pattern, different requirement) and #7047/#7060 (unrelated). No identifiers included. Status at filing: bug, needs-triage.
+Prior searches (tracker): "azure soft delete", "9.2.1 azure", "blob soft delete" - no existing report of this defect.
+NSG defect not filed (already reported: #12854, #12946; fix PR #12866) - see D085.
