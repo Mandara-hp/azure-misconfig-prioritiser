@@ -359,3 +359,11 @@ Checked prowler-cloud/prowler main at commit 669df91 (2026-10-23; dev version 5.
 9.2.1: cis_6.0_azure.json maps storage_ensure_soft_delete_is_enabled to both 9.2.1 (blobs) and 9.2.2 (containers); storage_service.py reads only container_delete_retention_policy, never the blob delete_retention_policy, so 9.2.1 is evaluated as 9.2.2 (refines D028).
 7.1/7.2: network_service.py still loads only destination_port_range and source_address_prefix; plural destinationPortRanges / sourceAddressPrefixes never loaded (D070).
 No existing GitHub issue found by web search (not conclusive). Decision: no Prowler 5.45.0 re-run (source evidence sufficient; avoids second install beside pinned 5.44.0). Next: student to file two issues after checking the tracker.
+
+## D085 | 2026-10-23 | Prior public reports found for NSG defect (corrects D084)
+GitHub search of prowler-cloud/prowler issues (2026-10-23):
+- #12854 (opened 2026-09-21, open, needs-triage): "Azure NSG checks ignore destinationPortRanges (plural) and wildcard port -> false negatives in RDP/SSH/HTTP checks". Same root cause as D070 (network_service.py maps only destination_port_range); reported on Prowler 5.37.1, master 98d2db4. Fix proposed in PR #12866 (2026-09-22), not merged as of main 669df91.
+- #12946: plural sourceAddressPrefixes ignored (separate report).
+- Context of #12854: controlled fault-injection evaluation of Prowler against BSI C5 on Azure (bachelor thesis, HAW Hamburg) = closely related work.
+- #7047 (closed 2025-02-27, fixed by PR #7060 in 5.8.0): crash on FileStorage accounts; unrelated to blob vs container soft delete.
+Consequences: (1) NSG defect is NOT a novel finding; dissertation cites #12854/#12946/#12866 and claims only independent, pre-registered prediction and empirical confirmation; no duplicate issue filed. (2) Research gap narrowed: not "first controlled evaluation of Prowler on Azure"; contribution = pre-registered source-based predictions, multi-tool comparison (Prowler, Defender), CIS v6.0.0, prioritisation evaluation. (3) 9.2.1 blob-vs-container defect appears unreported; student to file it.
