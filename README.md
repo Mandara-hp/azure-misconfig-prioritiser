@@ -70,6 +70,16 @@ All four outcomes equal the predictions frozen before any extension scan (D072).
 
 Figures for the report (`figures/`) are generated from the frozen result files with `python tools/make_figures.py` (requires matplotlib; numbers are printed for checking).
 
+## Checking the results without Azure
+
+All normalised tool outputs and score files are committed, so the detection results can be checked offline (no Azure account or lab needed):
+
+```bash
+python -m pytest -q                 # offline unit tests
+python tools/check_frozen.py        # re-scores all 7 frozen runs from committed files; expect "ALL MATCH"
+python tools/intervals.py           # recomputes 95% Wilson intervals; git diff results/intervals.txt should be empty
+```
+
 ## Reproducing
 
 Tested with: Python 3.14.8, Azure CLI 2.90.0, Bicep CLI 0.47.16 (via `az bicep`), Prowler 5.44.0 (Homebrew, pinned).
@@ -100,7 +110,7 @@ python tools/score.py results/azprio/<run>_azprio_normalized.csv evaluation/mapp
 python tools/rank_eval.py <azprio_normalized.csv> <azprio_snapshot.json> <prowler_normalized.csv> [<defender_normalized.csv>]
 ```
 
-Cost: the lab holds empty storage accounts only (negligible cost). Teardown removes every lab resource and **cannot be undone**: `az group delete --name rg-misconfig-lab`.
+Cost: the lab holds empty storage accounts only (negligible cost). Teardown removes every lab resource and **cannot be undone**: `python tools/teardown.py` (dry run by default; `--execute` asks for the resource group name to be typed).
 
 ### Network/IAM extension (`results-v2`)
 
@@ -121,7 +131,7 @@ python tools/score.py results/ext/<run>_prowler_normalized.csv evaluation/mappin
 python tools/make_figures_ext.py
 ```
 
-Teardown: deleting the resource group does not remove the three subscription-scope custom roles; delete them explicitly.
+Teardown: `tools/teardown.py` also deletes the three subscription-scope custom roles (only if unassigned) and the subscription deployment record, which deleting the resource group alone would leave behind.
 
 ## Data handling and ethics
 

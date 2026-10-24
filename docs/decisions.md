@@ -382,3 +382,6 @@ Execution planned after supervisor feedback, by 31 Oct at the latest (D082).
 src/azprio/stats.py (wilson) with tests/test_stats.py (8 tests, hand-checked values); tools/intervals.py reads committed scored-pairs files of results-v1/results-v2 and writes results/intervals.txt.
 Recall: storage azprio 7/7 [0.65,1.00], Prowler 6/7 [0.49,0.97], Defender 3/7 [0.16,0.75]; network/IAM azprio 5/5 [0.57,1.00], Prowler 4/5 [0.38,0.96], Defender 0/5 [0.00,0.43]; Defender policy (5.4) 1/1 [0.21,1.00], precision 1/3 [0.06,0.79].
 Interpretation: azprio vs Prowler not statistically distinguishable (overlapping intervals); evidence for Prowler misses is the source-level explanation (D070, D084). azprio vs Defender recommendations on network/IAM: intervals do not overlap.
+
+## D089 | 2026-10-24 | Offline reproducibility check for markers
+Added tools/check_frozen.py: re-scores every committed *_normalized.csv with tools/score.py and compares with the committed *_score.txt (whitespace-trimmed). Result: 7/7 identical (ALL MATCH). intervals.py regenerated results/intervals.txt identically. History scan: subscription and tenant IDs occur 0 times in git log --all -p. README: added offline check section; teardown text now points to tools/teardown.py.
