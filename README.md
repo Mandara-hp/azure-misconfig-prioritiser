@@ -33,7 +33,7 @@ The project builds a small Azure lab with deliberately seeded misconfigurations 
 | `evaluation-protocol-ext-v1` | Extension protocol, comparator mappings and pre-registered predictions |
 | `results-v2` | Extension detection results |
 
-## Results so far
+## Results
 
 Detection (56 (account, rule) pairs; scored by `tools/score.py`):
 
@@ -67,6 +67,8 @@ Network/IAM extension (13 (object, rule) pairs, 5 seeded; CIS 7.1, 7.2, 5.4; det
 | Defender for Cloud (free), Azure Policy a451c1ef (secondary; 5.4 rows only) | 1 | 2 | 0 | 0 | 1/3 | 1/1 | `results/ext/20261021T170845Z_defender-policy_score.txt` |
 
 All four outcomes equal the predictions frozen before any extension scan (D072). Prowler's miss (`nsg-sshmulti`: SSH open to the Internet via a port list) was predicted from its source: the loader never reads `destinationPortRanges` (D070). This defect had already been reported independently upstream (prowler-cloud/prowler#12854, fix proposed in #12866; D085); this project's contribution is the pre-registered prediction and its empirical confirmation. Defender's management-ports recommendation evaluates virtual machines only, so unattached NSGs are not assessed; no recommendation covers 5.4, and the custom-role policy flags every custom role (D071, D076). Extension figure: `python tools/make_figures_ext.py`.
+
+95% Wilson intervals for every recall and precision value: `results/intervals.txt` (`python tools/intervals.py`). With so few seeded defects the intervals overlap, so differences between tools are not statistically distinguishable; explained causes of each miss carry the argument.
 
 Figures for the report (`figures/`) are generated from the frozen result files with `python tools/make_figures.py` (requires matplotlib; numbers are printed for checking).
 
