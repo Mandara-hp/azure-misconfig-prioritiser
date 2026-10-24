@@ -385,3 +385,6 @@ Interpretation: azprio vs Prowler not statistically distinguishable (overlapping
 
 ## D089 | 2026-10-24 | Offline reproducibility check for markers
 Added tools/check_frozen.py: re-scores every committed *_normalized.csv with tools/score.py and compares with the committed *_score.txt (whitespace-trimmed). Result: 7/7 identical (ALL MATCH). intervals.py regenerated results/intervals.txt identically. History scan: subscription and tenant IDs occur 0 times in git log --all -p. README: added offline check section; teardown text now points to tools/teardown.py.
+
+## D090 | 2026-10-24 | Pre-teardown re-verification
+Independent CLI verifiers re-run before teardown: lab-v1 56/56 OK, lab-ranking-v1 21/21 OK, lab-ext-v1 13/13 OK; 0 mismatches. Lab unchanged since the frozen scans. Reports: results/verification/2026-10-24_*. Reports checked: no subscription ID present.

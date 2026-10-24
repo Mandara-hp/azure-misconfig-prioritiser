@@ -1,0 +1,16 @@
+13 register rows checked; 0 problem(s). Resource group: rg-misconfig-lab + subscription custom roles. Date (UTC): 2026-10-24
+
+INFO: other NSGs in resource group: 0; other custom roles in subscription: 0
+OK    nsg-clean              7.1  internetInboundRdp             expected=false actual=false   (compliant)
+OK    nsg-clean              7.2  internetInboundSsh             expected=false actual=false   (compliant)
+OK    nsg-rdp                7.1  internetInboundRdp             expected=true  actual=true    (non_compliant)
+OK    nsg-rdp                7.2  internetInboundSsh             expected=false actual=false   (compliant)
+OK    nsg-rdprange           7.1  internetInboundRdp             expected=true  actual=true    (non_compliant)
+OK    nsg-rdprange           7.2  internetInboundSsh             expected=false actual=false   (compliant)
+OK    nsg-ssh                7.1  internetInboundRdp             expected=false actual=false   (compliant)
+OK    nsg-ssh                7.2  internetInboundSsh             expected=true  actual=true    (non_compliant)
+OK    nsg-sshmulti           7.1  internetInboundRdp             expected=false actual=false   (compliant)
+OK    nsg-sshmulti           7.2  internetInboundSsh             expected=true  actual=true    (non_compliant)
+OK    lab-role-wildcard      5.4  wildcardActionsAtSubscription  expected=true  actual=true    (non_compliant)
+OK    lab-role-readonly      5.4  wildcardActionsAtSubscription  expected=false actual=false   (compliant)
+OK    lab-role-storagewild   5.4  wildcardActionsAtSubscription  expected=false actual=false   (compliant)
