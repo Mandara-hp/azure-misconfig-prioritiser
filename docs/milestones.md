@@ -18,4 +18,7 @@ Completed milestones are git tags; dates are tag dates (`git for-each-ref --sort
 | 8b | Pre-teardown re-verification | 2026-10-24 | Verifiers re-run on all three environments: 56/56, 21/21, 13/13 | `results/verification/2026-10-24_*`; D090 |
 | 9 | Results to supervisor | planned w/c 2026-10-26 | Email sent; row added to `docs/supervision_log.md` | supervision log |
 | 10 | Lab teardown | planned by 2026-10-31 | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles, and `az deployment sub show -n lab-ext-iam-v1` reports not found | decisions log |
-| 11 | Dissertation draft | planned (date to be set once CW2 deadline confirmed) | All chapters drafted; every result cites a tag or results file | report |
+| 11 | Full draft | planned 2026-11-20 | All chapters assembled in one document; every result cites a tag or results file; every reference verified against its publisher record | report draft |
+| 12 | Draft to supervisor | planned 2026-11-23 | Draft emailed; feedback logged in `docs/supervision_log.md` and each point mapped to an action | supervision log |
+| 13 | Final freeze | planned 2026-12-11 | Word count within 6,300-7,700; README final; tag `submission-v1` created and pushed | tag `submission-v1` |
+| 14 | Submission | 2026-12-14 (CW2 deadline) | Report and repository access submitted by the deadline | submission receipt |
