@@ -80,7 +80,7 @@ All normalised tool outputs and score files are committed, so the detection resu
 
 ```bash
 python -m pytest -q                 # offline unit tests
-python tools/check_frozen.py        # re-scores all 7 frozen runs from committed files; expect "ALL MATCH"
+python tools/check_frozen.py        # re-scores every frozen run from committed files; expect "ALL MATCH"
 python tools/intervals.py           # recomputes 95% Wilson intervals; git diff results/intervals.txt should be empty
 ```
 
