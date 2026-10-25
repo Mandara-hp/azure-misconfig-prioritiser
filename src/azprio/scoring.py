@@ -94,3 +94,33 @@ def competition_ranks(scores: list[float]) -> list[int]:
         ranks.append(ranks[-1] if ranks and score == previous else position)
         previous = score
     return ranks
+
+
+# Network/IAM extension weights (decision D091), same scale as D048. Context is fixed at 1:
+# lab NSGs are unattached and custom roles unassigned; attachment/assignment-aware context is future work.
+EXT_WEIGHTS: dict[str, Weight] = {
+    "7.1": Weight(3, 2, False),  # RDP from the Internet: remote administrative access; T1021.001
+    "7.2": Weight(3, 2, False),  # SSH from the Internet: remote administrative access; T1021.004
+    "5.4": Weight(3, 1, False),  # wildcard subscription role: full control once assigned; T1078.004
+}
+
+
+def _rank_order(s: ScoredFinding) -> tuple:
+    return (-s.score, s.account, s.rule_id)
+
+
+def score_ext(findings: list[Finding], weights: dict[str, Weight] = EXT_WEIGHTS) -> list[ScoredFinding]:
+    """Score network/IAM FAIL findings (context 1) and return them highest risk first."""
+    scored = []
+    for f in findings:
+        if f.status != FAIL:
+            continue
+        w = weights[f.rule_id]
+        rationale = f"impact {w.impact} x exploitability {w.exploitability} x context 1"
+        scored.append(ScoredFinding(f.account, f.rule_id, w.impact * w.exploitability, False, rationale))
+    return sorted(scored, key=_rank_order)
+
+
+def combine(*ranked_lists: list[ScoredFinding]) -> list[ScoredFinding]:
+    """Merge scored lists from different categories into one list, highest risk first."""
+    return sorted((s for lst in ranked_lists for s in lst), key=_rank_order)
