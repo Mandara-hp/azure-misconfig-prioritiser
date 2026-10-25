@@ -1,0 +1,143 @@
+{
+  "objects": [
+    {
+      "attached": 0,
+      "logical_name": "nsg-clean",
+      "name": "nsg-clean",
+      "object_type": "nsg",
+      "rules": [
+        {
+          "access": "Allow",
+          "destinationPortRange": "3389",
+          "destinationPortRanges": [],
+          "direction": "Inbound",
+          "name": "allow-rdp-internal",
+          "protocol": "Tcp",
+          "sourceAddressPrefix": "10.0.0.0/8",
+          "sourceAddressPrefixes": []
+        },
+        {
+          "access": "Allow",
+          "destinationPortRange": "22",
+          "destinationPortRanges": [],
+          "direction": "Inbound",
+          "name": "allow-ssh-internal",
+          "protocol": "Tcp",
+          "sourceAddressPrefix": "10.0.0.0/8",
+          "sourceAddressPrefixes": []
+        }
+      ]
+    },
+    {
+      "attached": 0,
+      "logical_name": "nsg-rdp",
+      "name": "nsg-rdp",
+      "object_type": "nsg",
+      "rules": [
+        {
+          "access": "Allow",
+          "destinationPortRange": "3389",
+          "destinationPortRanges": [],
+          "direction": "Inbound",
+          "name": "allow-rdp-any",
+          "protocol": "Tcp",
+          "sourceAddressPrefix": "*",
+          "sourceAddressPrefixes": []
+        }
+      ]
+    },
+    {
+      "attached": 0,
+      "logical_name": "nsg-rdprange",
+      "name": "nsg-rdprange",
+      "object_type": "nsg",
+      "rules": [
+        {
+          "access": "Allow",
+          "destinationPortRange": "3380-3400",
+          "destinationPortRanges": [],
+          "direction": "Inbound",
+          "name": "allow-rdp-range",
+          "protocol": "Tcp",
+          "sourceAddressPrefix": "Internet",
+          "sourceAddressPrefixes": []
+        }
+      ]
+    },
+    {
+      "attached": 0,
+      "logical_name": "nsg-ssh",
+      "name": "nsg-ssh",
+      "object_type": "nsg",
+      "rules": [
+        {
+          "access": "Allow",
+          "destinationPortRange": "22",
+          "destinationPortRanges": [],
+          "direction": "Inbound",
+          "name": "allow-ssh-any-proto",
+          "protocol": "*",
+          "sourceAddressPrefix": "0.0.0.0/0",
+          "sourceAddressPrefixes": []
+        }
+      ]
+    },
+    {
+      "attached": 0,
+      "logical_name": "nsg-sshmulti",
+      "name": "nsg-sshmulti",
+      "object_type": "nsg",
+      "rules": [
+        {
+          "access": "Allow",
+          "destinationPortRange": null,
+          "destinationPortRanges": [
+            "443",
+            "22"
+          ],
+          "direction": "Inbound",
+          "name": "allow-https-ssh-lists",
+          "protocol": "Tcp",
+          "sourceAddressPrefix": "0.0.0.0/0",
+          "sourceAddressPrefixes": []
+        }
+      ]
+    },
+    {
+      "actions": [
+        "Microsoft.Storage/storageAccounts/read"
+      ],
+      "logical_name": "lab-role-readonly",
+      "name": "lab-role-readonly",
+      "object_type": "role",
+      "scope_kinds": [
+        "subscription"
+      ]
+    },
+    {
+      "actions": [
+        "Microsoft.Storage/*"
+      ],
+      "logical_name": "lab-role-storagewild",
+      "name": "lab-role-storagewild",
+      "object_type": "role",
+      "scope_kinds": [
+        "subscription"
+      ]
+    },
+    {
+      "actions": [
+        "*"
+      ],
+      "logical_name": "lab-role-wildcard",
+      "name": "lab-role-wildcard",
+      "object_type": "role",
+      "scope_kinds": [
+        "subscription"
+      ]
+    }
+  ],
+  "resource_group": "rg-misconfig-lab",
+  "run_id": "20261025T155533Z",
+  "tool": "azprio-0.2.0"
+}

@@ -1,0 +1,14 @@
+account,rule_id,expected_state,mapped_checks,tool_results,classification
+nsg-clean,7.1,compliant,7.1,PASS,TN
+nsg-clean,7.2,compliant,7.2,PASS,TN
+nsg-rdp,7.1,non_compliant,7.1,FAIL,TP
+nsg-rdp,7.2,compliant,7.2,PASS,TN
+nsg-rdprange,7.1,non_compliant,7.1,FAIL,TP
+nsg-rdprange,7.2,compliant,7.2,PASS,TN
+nsg-ssh,7.1,compliant,7.1,PASS,TN
+nsg-ssh,7.2,non_compliant,7.2,FAIL,TP
+nsg-sshmulti,7.1,compliant,7.1,PASS,TN
+nsg-sshmulti,7.2,non_compliant,7.2,FAIL,TP
+lab-role-wildcard,5.4,non_compliant,5.4,FAIL,TP
+lab-role-readonly,5.4,compliant,5.4,PASS,TN
+lab-role-storagewild,5.4,compliant,5.4,PASS,TN

@@ -404,3 +404,11 @@ P2 extension findings: 13, of which 5 FAIL; scored by tools/score.py against gro
 P3 combined ranked list: the 13 storage FAIL rows with scores unchanged from 20261009T145947Z, plus nsg-rdp, nsg-rdprange (7.1), nsg-ssh, nsg-sshmulti (7.2) at 6 and lab-role-wildcard (5.4) at 3.
 P4 all existing tests pass and tools/check_frozen.py reports ALL MATCH.
 Scope of claims: functional integration only. No dominance pairs are defined for network/IAM, so no new ranking-evaluation result is claimed.
+
+## D092 | 2026-10-25 | Combined scan: results against D091 predictions
+Code: commit 2c29cd3 (azprio 0.2.0), committed before the run. Run 20261025T155533Z on rg-misconfig-lab: 11 storage accounts, 8 network/IAM objects, 90 findings, 18 FAIL, one ranked list.
+P1 PASS: storage normalised findings identical to run 20261009T145947Z (columns 3+).
+P2 PASS: extension findings scored by tools/score.py against register_ext: TP5 FP0 FN0 TN8.
+P3 PASS: 13 storage FAIL rows with scores unchanged; nsg-rdp, nsg-rdprange, nsg-ssh, nsg-sshmulti at 6; lab-role-wildcard at 3 (rank 14 of 18).
+P4 PASS: 79 tests (73 existing + 6 new, incl. regression test reproducing the frozen storage ranking); check_frozen ALL MATCH.
+Outputs checked: no subscription or tenant ID present. Copied to results/combined/. No new ranking-evaluation claim (D091 scope).

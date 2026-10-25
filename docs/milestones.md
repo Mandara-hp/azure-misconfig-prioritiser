@@ -16,6 +16,7 @@ Completed milestones are git tags; dates are tag dates (`git for-each-ref --sort
 | 8 | Extension results | 2026-10-21 | All measures scored against frozen register; storage results reproduced byte-for-byte after code change; 65 tests pass | tag `results-v2`; `results/ext/` |
 | 8a | Offline reproducibility | 2026-10-24 | Every frozen score file re-generated from committed data without Azure; 7/7 identical | `tools/check_frozen.py`; D089 |
 | 8b | Pre-teardown re-verification | 2026-10-24 | Verifiers re-run on all three environments: 56/56, 21/21, 13/13 | `results/verification/2026-10-24_*`; D090 |
+| 8c | Combined prioritisation across all three categories | 2026-10-25 | Weights and predictions frozen before code; live scan meets all four predictions; storage unchanged; 79 tests pass | tags `combined-scan-protocol-v1`, `results-v3`; D091, D092 |
 | 9 | Results to supervisor | planned w/c 2026-10-26 | Email sent; row added to `docs/supervision_log.md` | supervision log |
 | 10 | Lab teardown | planned by 2026-10-31 | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles, and `az deployment sub show -n lab-ext-iam-v1` reports not found | decisions log |
 | 11 | Full draft | planned 2026-11-20 | All chapters assembled in one document; every result cites a tag or results file; every reference verified against its publisher record | report draft |

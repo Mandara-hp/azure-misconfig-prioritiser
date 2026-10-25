@@ -1,0 +1,19 @@
+rank,score,account,rule_id,title,observed,reachable,reason
+1,12,stpubanon,9.3.8,Allow Blob Anonymous Access disabled,True,True,impact 3 x exploitability 2 x context 2
+1,12,stpubkey,9.3.1.3,Storage account key (Shared Key) access disabled,True,True,impact 3 x exploitability 2 x context 2
+3,8,stpubanon,9.3.2.2,Public Network Access disabled,'Enabled',True,impact 2 x exploitability 2 x context 2
+3,8,stpubhttp,9.3.2.2,Public Network Access disabled,'Enabled',True,impact 2 x exploitability 2 x context 2
+3,8,stpubkey,9.3.2.2,Public Network Access disabled,'Enabled',True,impact 2 x exploitability 2 x context 2
+6,6,nsg-rdp,7.1,RDP access from the Internet restricted,exposing rules: ['allow-rdp-any'],False,impact 3 x exploitability 2 x context 1
+6,6,nsg-rdprange,7.1,RDP access from the Internet restricted,exposing rules: ['allow-rdp-range'],False,impact 3 x exploitability 2 x context 1
+6,6,nsg-ssh,7.2,SSH access from the Internet restricted,exposing rules: ['allow-ssh-any-proto'],False,impact 3 x exploitability 2 x context 1
+6,6,nsg-sshmulti,7.2,SSH access from the Internet restricted,exposing rules: ['allow-https-ssh-lists'],False,impact 3 x exploitability 2 x context 1
+6,6,stanon,9.3.8,Allow Blob Anonymous Access disabled,True,False,impact 3 x exploitability 2 x context 1
+6,6,stsharedkey,9.3.1.3,Storage account key (Shared Key) access disabled,True,False,impact 3 x exploitability 2 x context 1
+12,4,stpubhttp,9.3.4,Secure transfer required enabled,False,True,impact 2 x exploitability 1 x context 2
+12,4,stpubnet,9.3.2.2,Public Network Access disabled,'Enabled',True,impact 2 x exploitability 2 x context 1
+14,3,lab-role-wildcard,5.4,No custom subscription administrator roles,actions_star=True subscription_scope=True,False,impact 3 x exploitability 1 x context 1
+15,2,stnohttps,9.3.4,Secure transfer required enabled,False,False,impact 2 x exploitability 1 x context 1
+15,2,stnosoft,9.2.1,Blob soft delete enabled with retention set,enabled=False days=None,False,impact 2 x exploitability 1 x context 1
+15,2,sttls,9.3.6,Minimum TLS version 1.2 or higher,'TLS1_0',False,impact 2 x exploitability 1 x context 1
+15,2,stxtenant,9.3.7,Cross Tenant Replication not enabled,True,False,impact 2 x exploitability 1 x context 1
