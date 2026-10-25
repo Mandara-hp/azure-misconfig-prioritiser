@@ -388,3 +388,19 @@ Added tools/check_frozen.py: re-scores every committed *_normalized.csv with too
 
 ## D090 | 2026-10-24 | Pre-teardown re-verification
 Independent CLI verifiers re-run before teardown: lab-v1 56/56 OK, lab-ranking-v1 21/21 OK, lab-ext-v1 13/13 OK; 0 mismatches. Lab unchanged since the frozen scans. Reports: results/verification/2026-10-24_*. Reports checked: no subscription ID present.
+
+## D091 | 2026-10-25 | Pre-registration: network/IAM risk weights and single combined scan
+Gap found in artefact audit: `azprio scan` covered storage only; CIS 7.1, 7.2 and 5.4 were detected (tools/scan_ext.py) but not risk-scored, so the tool did not deliver the proposal's prioritised output for two of its three categories.
+Change (to be implemented after this entry is committed): `azprio scan` collects storage, NSGs and custom roles and writes one combined ranked list; `--storage-only` keeps the 0.1.0 behaviour. Storage weights, scoring function and output files unchanged.
+Weights (same scale as D048: impact 1-3 = consequence, exploitability 1-2 = directness of attack path):
+- 7.1 RDP from Internet: impact 3 (remote administrative access, full host compromise), exploitability 2 (directly reachable; credential attacks routine). 6. T1021.001.
+- 7.2 SSH from Internet: as 7.1. 6. T1021.004.
+- 5.4 wildcard custom role at subscription scope: impact 3 (full subscription control), exploitability 1 (attacker must first obtain an assignment to a controlled identity). 3. T1078.004.
+Context fixed at 1 for all three: lab NSGs are unattached and roles unassigned (ethics invariants D064); attachment- and assignment-aware context recorded as future work.
+Role assignments: not added (would need a new environment change, protocol and evaluation before teardown); report explains the definitions-not-assignments scope (CIS 5.4 is a definition control).
+Predictions for the live combined scan of rg-misconfig-lab:
+P1 storage normalised findings identical to run 20261009T145947Z (all columns except run_id and tool).
+P2 extension findings: 13, of which 5 FAIL; scored by tools/score.py against groundtruth/register_ext.csv: TP5 FP0 FN0 TN8.
+P3 combined ranked list: the 13 storage FAIL rows with scores unchanged from 20261009T145947Z, plus nsg-rdp, nsg-rdprange (7.1), nsg-ssh, nsg-sshmulti (7.2) at 6 and lab-role-wildcard (5.4) at 3.
+P4 all existing tests pass and tools/check_frozen.py reports ALL MATCH.
+Scope of claims: functional integration only. No dominance pairs are defined for network/IAM, so no new ranking-evaluation result is claimed.
