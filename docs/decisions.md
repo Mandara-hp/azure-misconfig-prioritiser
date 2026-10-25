@@ -412,3 +412,9 @@ P2 PASS: extension findings scored by tools/score.py against register_ext: TP5 F
 P3 PASS: 13 storage FAIL rows with scores unchanged; nsg-rdp, nsg-rdprange, nsg-ssh, nsg-sshmulti at 6; lab-role-wildcard at 3 (rank 14 of 18).
 P4 PASS: 79 tests (73 existing + 6 new, incl. regression test reproducing the frozen storage ranking); check_frozen ALL MATCH.
 Outputs checked: no subscription or tenant ID present. Copied to results/combined/. No new ranking-evaluation claim (D091 scope).
+
+## D093 | 2026-10-25 | Pre-teardown preservation
+Final lab state exported read-only to raw/final_snapshot_20261025/ (19 files: resource group, resources, 11 storage accounts with blob-service properties, NSGs, custom roles, group and subscription deployment history, Defender assessments). Kept in raw/ (git-ignored; contains identifiers).
+Deployment history (Azure timestamps, UTC): lab-v1 2026-10-08 12:50, lab-ranking-v1 2026-10-08 16:12, lab-ext-iam-v1 2026-10-10 11:42, lab-ext-network-v1 2026-10-10 11:47. All after ethics approval (2026-10-05, P196836); lab-v1 deployment (13:50 BST) falls between the template commit (13:37) and the verification commit (13:58).
+raw/ backed up to an AES-256 encrypted disk image outside the repository; restore tested; contents identical to raw/ (diff -rq).
+Teardown dry run: resource group with 16 resources, 3 lab custom roles with 0 assignments, 1 subscription deployment record; nothing deleted.
