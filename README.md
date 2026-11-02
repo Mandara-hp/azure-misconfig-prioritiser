@@ -70,6 +70,8 @@ All four outcomes equal the predictions frozen before any extension scan (D072).
 
 Combined scan (azprio 0.2.0, decisions D091-D092): `python -m azprio scan` now collects storage, NSGs and custom roles and ranks all FAIL findings in one list (`results/combined/20261025T155533Z_azprio_ranked.csv`: 18 findings). Network/IAM weights: RDP 6, SSH 6, wildcard custom role 3, context fixed at 1 because the lab NSGs are unattached and roles unassigned. All predictions were frozen before the run (tag `combined-scan-protocol-v1`) and met; storage results are unchanged. `--storage-only` reproduces 0.1.0 behaviour.
 
+Remediation demonstration (D094-D095): after anonymous access was disabled on `stanon`, a rescan (`results/remediation/20261102T165613Z_azprio_ranked.csv`) showed 17 findings instead of 18, with `stanon` removed and every other score unchanged, as predicted in advance.
+
 95% Wilson intervals for every recall and precision value: `results/intervals.txt` (`python tools/intervals.py`). With so few seeded defects the intervals overlap, so differences between tools are not statistically distinguishable; explained causes of each miss carry the argument.
 
 Figures for the report (`figures/`) are generated from the frozen result files with `python tools/make_figures.py` (requires matplotlib; numbers are printed for checking).

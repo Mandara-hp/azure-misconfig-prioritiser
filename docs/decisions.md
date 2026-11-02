@@ -426,3 +426,10 @@ Predictions for the rescan of rg-misconfig-lab with azprio 0.2.0:
 R1 FAIL findings fall from 18 to 17; stanon no longer appears in the ranked list (no other FAIL).
 R2 every other ranked row has the same object, rule and score as run 20261025T155533Z.
 R3 stanon 9.3.8 is reported as PASS.
+
+## D095 | 2026-11-02 | Remediation demonstration: results against D094 predictions
+Fix applied: allowBlobPublicAccess=false on stanon (az storage account update returned false). Rescan 20261102T165613Z with azprio 0.2.0.
+R1 PASS: FAIL 18 -> 17 (PASS 72 -> 73); stanon absent from the ranked list.
+R2 PASS: all other ranked rows identical in object, rule and score to run 20261025T155533Z; ranks below the removed row moved up by one (competition ranking).
+R3 PASS: stanon 9.3.8 reported as PASS.
+Outputs checked: no subscription or tenant ID. Copied to results/remediation/. Functional demonstration only; frozen results unaffected.
