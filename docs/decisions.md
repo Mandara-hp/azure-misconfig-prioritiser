@@ -418,3 +418,11 @@ Final lab state exported read-only to raw/final_snapshot_20261025/ (19 files: re
 Deployment history (Azure timestamps, UTC): lab-v1 2026-10-08 12:50, lab-ranking-v1 2026-10-08 16:12, lab-ext-iam-v1 2026-10-10 11:42, lab-ext-network-v1 2026-10-10 11:47. All after ethics approval (2026-10-05, P196836); lab-v1 deployment (13:50 BST) falls between the template commit (13:37) and the verification commit (13:58).
 raw/ backed up to an AES-256 encrypted disk image outside the repository; restore tested; contents identical to raw/ (diff -rq).
 Teardown dry run: resource group with 16 resources, 3 lab custom roles with 0 assignments, 1 subscription deployment record; nothing deleted.
+
+## D094 | 2026-11-02 | Pre-registration: remediation demonstration (fix and rescan)
+Purpose: demonstrate the remediation loop behind "practical usefulness for remediation" (research question). Functional demonstration only; no new evaluation claim. Frozen results (results-v1..v3) are unaffected: this change is made after them and immediately before teardown.
+Change: set allowBlobPublicAccess=false on stanon (its only seeded defect, CIS 9.3.8; rank 6, score 6 in run 20261025T155533Z), via az storage account update.
+Predictions for the rescan of rg-misconfig-lab with azprio 0.2.0:
+R1 FAIL findings fall from 18 to 17; stanon no longer appears in the ranked list (no other FAIL).
+R2 every other ranked row has the same object, rule and score as run 20261025T155533Z.
+R3 stanon 9.3.8 is reported as PASS.
