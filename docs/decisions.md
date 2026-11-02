@@ -433,3 +433,8 @@ R1 PASS: FAIL 18 -> 17 (PASS 72 -> 73); stanon absent from the ranked list.
 R2 PASS: all other ranked rows identical in object, rule and score to run 20261025T155533Z; ranks below the removed row moved up by one (competition ranking).
 R3 PASS: stanon 9.3.8 reported as PASS.
 Outputs checked: no subscription or tenant ID. Copied to results/remediation/. Functional demonstration only; frozen results unaffected.
+
+## D096 | 2026-11-02 | Lab teardown completed
+tools/teardown.py --execute (dry run first: 16 resources, 3 lab roles with 0 assignments, 1 deployment record). Deleted lab-role-wildcard, lab-role-storagewild, lab-role-readonly, subscription deployment record lab-ext-iam-v1, and resource group rg-misconfig-lab.
+Verification: resource group not found; deployment records none; independent check: 0 lab custom roles, 0 resource groups, 0 resources in the subscription.
+Before deletion: final state exported and backed up (D093), environment re-verified 90/90 (D090), screenshots and a screen recording of a live scan kept outside the repository (no identifiers), remediation demonstration completed (D095). Total cost under GBP 0.01. Rebuild possible from lab/*.bicep.

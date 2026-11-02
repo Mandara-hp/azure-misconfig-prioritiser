@@ -19,7 +19,7 @@ Completed milestones are git tags; dates are tag dates (`git for-each-ref --sort
 | 8c | Combined prioritisation across all three categories | 2026-10-25 | Weights and predictions frozen before code; live scan meets all four predictions; storage unchanged; 79 tests pass | tags `combined-scan-protocol-v1`, `results-v3`; D091, D092 |
 | 8d | Remediation demonstration | 2026-11-02 | One defect fixed; rescan removes exactly that finding and leaves all other scores unchanged, as pre-registered | `results/remediation/`; D094, D095 |
 | 9 | Results to supervisor | planned w/c 2026-10-26 | Email sent; row added to `docs/supervision_log.md` | supervision log |
-| 10 | Lab teardown | planned by 2026-10-31 | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles, and `az deployment sub show -n lab-ext-iam-v1` reports not found | decisions log |
+| 10 | Lab teardown | 2026-11-02 (credit expiry 2026-11-04) | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles, and `az deployment sub show -n lab-ext-iam-v1` reports not found | decisions log |
 | 11 | Full draft | planned 2026-11-20 | All chapters assembled in one document; every result cites a tag or results file; every reference verified against its publisher record | report draft |
 | 12 | Draft to supervisor | planned 2026-11-23 | Draft emailed; feedback logged in `docs/supervision_log.md` and each point mapped to an action | supervision log |
 | 13 | Final freeze | planned 2026-12-11 | Word count within 6,300-7,700; README final; tag `submission-v1` created and pushed | tag `submission-v1` |
