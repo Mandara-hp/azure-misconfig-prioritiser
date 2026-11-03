@@ -18,9 +18,9 @@ Completed milestones are git tags; dates are tag dates (`git for-each-ref --sort
 | 8b | Pre-teardown re-verification | 2026-10-24 | Verifiers re-run on all three environments: 56/56, 21/21, 13/13 | `results/verification/2026-10-24_*`; D090 |
 | 8c | Combined prioritisation across all three categories | 2026-10-25 | Weights and predictions frozen before code; live scan meets all four predictions; storage unchanged; 79 tests pass | tags `combined-scan-protocol-v1`, `results-v3`; D091, D092 |
 | 8d | Remediation demonstration | 2026-11-02 | One defect fixed; rescan removes exactly that finding and leaves all other scores unchanged, as pre-registered | `results/remediation/`; D094, D095 |
-| 9 | Results to supervisor | planned w/c 2026-10-26 | Email sent; row added to `docs/supervision_log.md` | supervision log |
+| 9 | Results to supervisor | planned 2026-11-13 (supervision meeting; written update beforehand) | Results presented and discussed; feedback logged in `docs/supervision_log.md` | supervision log |
 | 10 | Lab teardown | 2026-11-02 (credit expiry 2026-11-04) | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles, and `az deployment sub show -n lab-ext-iam-v1` reports not found | decisions log |
 | 11 | Full draft | planned 2026-11-20 | All chapters assembled in one document; every result cites a tag or results file; every reference verified against its publisher record | report draft |
-| 12 | Draft to supervisor | planned 2026-11-23 | Draft emailed; feedback logged in `docs/supervision_log.md` and each point mapped to an action | supervision log |
+| 12 | Draft to supervisor | planned end of November (date to agree at 2026-11-13 meeting) | Draft emailed; feedback logged in `docs/supervision_log.md` and each point mapped to an action | supervision log |
 | 13 | Final freeze | planned 2026-12-11 | Word count within 6,300-7,700; README final; tag `submission-v1` created and pushed | tag `submission-v1` |
 | 14 | Submission | 2026-12-14 (CW2 deadline) | Report and repository access submitted by the deadline | submission receipt |
