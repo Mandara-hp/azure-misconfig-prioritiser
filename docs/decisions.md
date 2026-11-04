@@ -271,7 +271,7 @@ Register: groundtruth/register_ext.csv, 13 pairs, 5 seeded; invariants enforced 
 Templates: lab/ext_network.bicep (resource group), lab/ext_iam.bicep (subscription scope; requires explicit deletion after testing).
 Extension is detection-only (no dominance pairs): all NSGs share the same context (unattached), and attaching any would break the ethics wording.
 
-## D066 | 2026-10-10 | Process error: template with a build error committed (64b44aa); fixed forward
+## D066 | 2026-10-10 | Process error: template with a build error committed (e92bbcf); fixed forward
 Cause: in the command chain, git add/commit followed the heredoc terminator and therefore ran unconditionally after a failed Bicep build (BCP138: for-expression inside concat in an output). Nothing was deployed.
 Fix: output split into two plain outputs; both templates build. History not rewritten (fix-forward commit). Prevention: git commands now chained on the heredoc's opening line so they run only if every prior step succeeds.
 
@@ -408,7 +408,7 @@ P4 all existing tests pass and tools/check_frozen.py reports ALL MATCH.
 Scope of claims: functional integration only. No dominance pairs are defined for network/IAM, so no new ranking-evaluation result is claimed.
 
 ## D092 | 2026-10-25 | Combined scan: results against D091 predictions
-Code: commit 2c29cd3 (azprio 0.2.0), committed before the run. Run 20261025T155533Z on rg-misconfig-lab: 11 storage accounts, 8 network/IAM objects, 90 findings, 18 FAIL, one ranked list.
+Code: commit 459ff5d (azprio 0.2.0), committed before the run. Run 20261025T155533Z on rg-misconfig-lab: 11 storage accounts, 8 network/IAM objects, 90 findings, 18 FAIL, one ranked list.
 P1 PASS: storage normalised findings identical to run 20261009T145947Z (columns 3+).
 P2 PASS: extension findings scored by tools/score.py against register_ext: TP5 FP0 FN0 TN8.
 P3 PASS: 13 storage FAIL rows with scores unchanged; nsg-rdp, nsg-rdprange, nsg-ssh, nsg-sshmulti at 6; lab-role-wildcard at 3 (rank 14 of 18).
