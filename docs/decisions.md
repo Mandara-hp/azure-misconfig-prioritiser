@@ -160,6 +160,8 @@ Interpretation limits: circularity caveat (D040) applies; zero out-of-scope find
 ## D042 | 2026-10-08 | Data minimisation in collector (src/azprio/collect.py)
 Only whitelisted fields stored (6 rule settings, networkAcls.defaultAction, blob/container soft-delete policies, container count). Raw SDK payload contains endpoint URLs and resource IDs embedding the subscription ID; these are never written. Verified: 0 subscription-ID occurrences across all four output files. Subscription ID passed as argument only.
 
+## D043 | 2026-10-08 | Number not used
+
 ## D044 | 2026-10-08 | Ranking evaluation design
 Adopted: dominance concordance (primary), effort-to-priority-set (secondary), external rubric (sensitivity). Active exploit attempts excluded: not described in approved ethics application; scope change would require amendment.
 Also decided: no Defender CSPM trial (cost, 30-day clock, set-up time; future work); storage remains the evaluated core, IAM/network decided after ranking works.
@@ -221,7 +223,7 @@ Context: Defender recall (42.9%) lies within the 7.1-78.6% range reported by Mos
 Bug: out-of-scope table used a hard-coded denominator of 8 and counted accounts outside the register (shown as 11/8 for Defender's 11-account snapshot). TP/FP/FN/TN unaffected (computed over register rows only).
 Fix: count only register accounts; denominator = number of register accounts. Regression: re-scoring the committed Prowler (20261008T133942Z) and azprio (20261008T153836Z) runs left their score files unchanged.
 
-## D055 | 2026-10-09 | Scope fixed: storage is the evaluated core; identity (RBAC) and network categories are future work
+## D055 | 2026-10-09 | Scope fixed: storage is the evaluated core; identity (RBAC) and network categories are future work (superseded by D064)
 Reason: storage evaluation is complete with all predictions confirmed; adding a partially evaluated category before the 30 Oct scan deadline would weaken the report more than it strengthens it. Proposal listed three categories; deviation to be discussed in the project-management and critical self-evaluation sections (handbook s12).
 
 ## D056 | 2026-10-09 | Experimental phase complete; results frozen at tag results-v1

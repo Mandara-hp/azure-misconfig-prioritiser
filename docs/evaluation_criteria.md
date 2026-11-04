@@ -22,7 +22,7 @@ Scale: storage 56 pairs (7 seeded); extension 13 pairs (5 seeded); Defender seco
 | Effort | Expected position of the last of the 7 priority findings (lower is better) | as above | `ranking-protocol-v1` | as above |
 | Weight sensitivity | Effort under 1000 random weight sets (median, min, max) vs the chosen weights | defect-count baseline, flat list | `ranking-protocol-v1` | `figures/fig_sensitivity.png`; decision D050 |
 
-The extension is detection only (D065): no weights were added, so RQ2 is not evaluated for network/IAM rules (D074).
+The ranking evaluation (RQ2) covers storage only. Since azprio 0.2.0, network/IAM findings are also risk-scored and ranked (D091-D092), but no dominance pairs were defined for them, so RQ2 is not evaluated for those rules.
 
 ## Known threats to validity (to discuss)
 - Circularity: azprio's rules implement the same CIS controls as the ground truth (D040); its detection shows correctness, not general superiority.

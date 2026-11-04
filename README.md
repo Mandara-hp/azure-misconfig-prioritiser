@@ -7,18 +7,26 @@ MSc Cybersecurity individual project (7005SCN), Coventry University.
 
 The project builds a small Azure lab with deliberately seeded misconfigurations (known ground truth), a Python tool (`azprio`) that detects them against the CIS Microsoft Azure Foundations Benchmark v6.0.0 and ranks them by risk, and evaluates it against Prowler and Microsoft Defender for Cloud under protocols frozen before any results existed.
 
+## Start here
+
+- **Results:** summarised under *Results* below; every number links to a committed results file.
+- **Check them yourself, without Azure:** `python -m pytest -q` (79 tests) and `python tools/check_frozen.py` (re-scores every frozen run; expect `ALL MATCH`).
+- **How and when each decision was made:** `docs/decisions.md` (dated decision log), `docs/milestones.md`, `docs/supervision_log.md`.
+- **The Azure test environment was deleted on 2 November 2026** after the evaluation (credit expiry); it can be rebuilt from `lab/*.bicep` (see *Reproducing*).
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `groundtruth/` | CIS rules (`rules.csv`), detection register (56 pairs), ranking-set register (21 pairs), dominance pairs, combined-account definitions |
-| `lab/` | Infrastructure as code: `main.bicep` (8 single-defect accounts), `ranking.bicep` (3 combined-defect accounts) |
-| `src/azprio/` | The tool: `collect.py` (Azure SDK, read-only), `rules.py` (CIS rules), `evaluate.py`, `scoring.py` (risk model), `__main__.py` (CLI) |
+| `groundtruth/` | CIS rules, detection register (56 pairs), ranking-set register (21 pairs), dominance pairs, combined-account definitions; network/IAM rules, objects and register (13 pairs) |
+| `lab/` | Infrastructure as code: `main.bicep` (8 single-defect accounts), `ranking.bicep` (3 combined-defect accounts), `ext_network.bicep` (5 NSGs, unattached), `ext_iam.bicep` (3 custom roles, never assigned) |
+| `src/azprio/` | The tool: `collect.py` and `collect_ext.py` (Azure SDK, read-only), `rules.py` and `rules_ext.py` (CIS rules), `evaluate.py`, `scoring.py` (risk model), `stats.py` (Wilson intervals), `__main__.py` (CLI) |
 | `tests/` | Offline unit tests (pytest; no Azure needed) |
 | `tools/` | Evidence tooling: register generators, independent CLI verifier, comparator normalisers, scorer, ranking evaluator, Defender catalogue mapper |
 | `evaluation/` | Frozen protocols (detection, ranking), comparator mappings, Defender catalogue snapshot |
-| `results/` | Redacted results: verification reports, scans, scores, ranking evaluation |
-| `docs/decisions.md` | Dated decision log (D001 onwards): every design choice, prediction and result |
+| `results/` | Redacted results: verification reports, scans, scores, ranking evaluation, combined scan, remediation demonstration, confidence intervals |
+| `figures/` | Report figures generated from the frozen results |
+| `docs/` | `decisions.md` (dated decision log: every design choice, prediction and result), `milestones.md`, `supervision_log.md`, `evaluation_criteria.md`, `proposal_feedback.md` |
 
 ## Frozen milestones (git tags)
 
@@ -32,6 +40,8 @@ The project builds a small Azure lab with deliberately seeded misconfigurations 
 | `groundtruth-v3` | Network/IAM extension lab and register (5 NSGs, 3 custom roles, 13 pairs), verified 13/13 |
 | `evaluation-protocol-ext-v1` | Extension protocol, comparator mappings and pre-registered predictions |
 | `results-v2` | Extension detection results |
+| `combined-scan-protocol-v1` | Network/IAM risk weights and combined-scan predictions, frozen before the code |
+| `results-v3` | Combined scan: storage, network and identity ranked in one list |
 
 ## Results
 
@@ -141,12 +151,13 @@ Teardown: `tools/teardown.py` also deletes the three subscription-scope custom r
 
 ## Data handling and ethics
 
-Approved as Low Risk (own Azure subscription, dummy/no data, no human participants). No data is stored in any lab account; every container is private and empty. Committed results contain logical account names, rule IDs and statuses only; raw scanner output (which contains subscription and tenant identifiers) is kept in the git-ignored `raw/` folder. The collector stores only whitelisted fields (decision D042). The CIS Benchmark PDF is not redistributed.
+Ethics approval P196836 (5 October 2026), Low Risk (own Azure subscription, dummy/no data, no human participants). No data is stored in any lab account; every container is private and empty. Committed results contain logical account names, rule IDs and statuses only; raw scanner output (which contains subscription and tenant identifiers) is kept in the git-ignored `raw/` folder. The collector stores only whitelisted fields (decision D042). The CIS Benchmark PDF is not redistributed.
 
 ## Main limitations
 
-- Same author designed the lab and the tool: detection 7/7 is expected by construction (D040).
-- Scoring weights were set with the dominance pairs known; claims rest on structure and sensitivity analysis (D048, D050).
-- Small lab (13 seeded findings, 6 dominance pairs, 7 priority findings); no statistical significance claimed.
-- Scope: storage misconfigurations; identity and network categories are future work.
-- Comparators run in default configurations (Prowler storage checks; Defender free foundational CSPM).
+- The same person designed the lab and the tool, so azprio's detection (12/12) is expected by construction; the comparison shows correctness and explains the comparators' misses rather than proving general superiority (D040).
+- Scoring weights were set with the dominance pairs known; claims rest on structure and the sensitivity analysis over 1,000 random weight sets (D048, D050).
+- Small lab: 12 seeded misconfigurations (7 storage, 5 network/IAM), 6 dominance pairs, 7 priority findings; confidence intervals overlap, so no statistical significance is claimed.
+- The ranking evaluation covers storage only; network/IAM findings are scored and ranked (D091-D092) but were not evaluated against dominance pairs.
+- For ethical reasons the network/IAM objects were never live: NSGs unattached and custom role definitions never assigned (D064); role assignments are future work.
+- Comparators ran in default configurations (Prowler 5.44.0; Defender for Cloud free foundational CSPM); other versions or paid tiers may differ.

@@ -1,4 +1,4 @@
-"""Risk scoring for CIS storage findings (model chosen in decision D048).
+"""Risk scoring for CIS findings: storage model (decision D048) and network/IAM weights (decision D091).
 
 risk = impact x exploitability x context
 - context = multiplier for a network-dependent finding on an internet-reachable account;

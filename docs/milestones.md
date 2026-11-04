@@ -20,7 +20,7 @@ Completed milestones are git tags; dates are tag dates (`git for-each-ref --sort
 | 8d | Remediation demonstration | 2026-11-02 | One defect fixed; rescan removes exactly that finding and leaves all other scores unchanged, as pre-registered | `results/remediation/`; D094, D095 |
 | 9 | Results to supervisor | planned 2026-11-13 (supervision meeting; written update beforehand) | Results presented and discussed; feedback logged in `docs/supervision_log.md` | supervision log |
 | 10 | Lab teardown | 2026-11-02 (credit expiry 2026-11-04) | `az group show -n rg-misconfig-lab` reports not found and `az role definition list --custom-role-only true` returns no lab roles, and `az deployment sub show -n lab-ext-iam-v1` reports not found | decisions log |
-| 11 | Full draft | planned 2026-11-20 | All chapters assembled in one document; every result cites a tag or results file; every reference verified against its publisher record | report draft |
-| 12 | Draft to supervisor | planned end of November (date to agree at 2026-11-13 meeting) | Draft emailed; feedback logged in `docs/supervision_log.md` and each point mapped to an action | supervision log |
-| 13 | Final freeze | planned 2026-12-11 | Word count within 6,300-7,700; README final; tag `submission-v1` created and pushed | tag `submission-v1` |
+| 11 | Full draft | planned 2026-11-12 | All chapters assembled in one document; every result cites a tag or results file; every reference verified against its publisher record | report draft |
+| 12 | Supervisor feedback | planned 2026-11-13 (supervision meeting) | Feedback logged in `docs/supervision_log.md` and each point mapped to an action | supervision log |
+| 13 | Final freeze | planned 2026-11-15 | Word count within 6,300-7,700; README final; tag `submission-v1` created and pushed | tag `submission-v1` |
 | 14 | Submission | 2026-12-14 (CW2 deadline) | Report and repository access submitted by the deadline | submission receipt |
