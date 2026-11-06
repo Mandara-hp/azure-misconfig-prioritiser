@@ -42,6 +42,8 @@ The project builds a small Azure lab with deliberately seeded misconfigurations 
 | `results-v2` | Extension detection results |
 | `combined-scan-protocol-v1` | Network/IAM risk weights and combined-scan predictions, frozen before the code |
 | `results-v3` | Combined scan: storage, network and identity ranked in one list |
+| `context-protocol-v1` | Additional contextual factors and scenario predictions, frozen before the code |
+| `results-v4` | Scenario analysis of the contextual factors on the frozen combined snapshot |
 
 ## Results
 
@@ -79,6 +81,8 @@ Network/IAM extension (13 (object, rule) pairs, 5 seeded; CIS 7.1, 7.2, 5.4; det
 All four outcomes equal the predictions frozen before any extension scan (D072). Prowler's miss (`nsg-sshmulti`: SSH open to the Internet via a port list) was predicted from its source: the loader never reads `destinationPortRanges` (D070). This defect had already been reported independently upstream (prowler-cloud/prowler#12854, fix proposed in #12866; D085); this project's contribution is the pre-registered prediction and its empirical confirmation. Defender's management-ports recommendation evaluates virtual machines only, so unattached NSGs are not assessed; no recommendation covers 5.4, and the custom-role policy flags every custom role (D071, D076). Extension figure: `python tools/make_figures_ext.py`.
 
 Combined scan (azprio 0.2.0, decisions D091-D092): `python -m azprio scan` now collects storage, NSGs and custom roles and ranks all FAIL findings in one list (`results/combined/20261025T155533Z_azprio_ranked.csv`: 18 findings). Network/IAM weights: RDP 6, SSH 6, wildcard custom role 3, context fixed at 1 because the lab NSGs are unattached and roles unassigned. All predictions were frozen before the run (tag `combined-scan-protocol-v1`) and met; storage results are unchanged. `--storage-only` reproduces 0.1.0 behaviour.
+
+Contextual factors (azprio 0.3.0, decisions D097-D098): following supervisor feedback that the model was exposure-adjusted rather than fully contextual, the scorer takes four optional factors, each neutral (x1) when absent: data sensitivity (tag `dataClassification` = confidential or restricted, x1.5), workload criticality (tag `environment` = production, x1.5), NSG attachment (x2 for 7.1 and 7.2) and custom-role assignment (x2 for 5.4). Every frozen result is unchanged (`tools/check_frozen.py`: ALL MATCH). Their effect is shown by scenario analysis on the frozen combined snapshot (`python tools/scenarios.py`, outputs in `results/scenarios/`): attaching the SSH NSG moves its finding from position 8 to 1 of 18, assigning the wildcard role from 14 to 6, and tagging the account without HTTPS enforcement as production and confidential from 15 to 12. All five pre-registered predictions were met (tags `context-protocol-v1`, `results-v4`).
 
 Remediation demonstration (D094-D095): after anonymous access was disabled on `stanon`, a rescan (`results/remediation/20261102T165613Z_azprio_ranked.csv`) showed 17 findings instead of 18, with `stanon` removed and every other score unchanged, as predicted in advance.
 
@@ -161,3 +165,4 @@ Ethics approval P196836 (5 October 2026), Low Risk (own Azure subscription, dumm
 - The ranking evaluation covers storage only; network/IAM findings are scored and ranked (D091-D092) but were not evaluated against dominance pairs.
 - For ethical reasons the network/IAM objects were never live: NSGs unattached and custom role definitions never assigned (D064); role assignments are future work.
 - Comparators ran in default configurations (Prowler 5.44.0; Defender for Cloud free foundational CSPM); other versions or paid tiers may differ.
+- Internet exposure is the only contextual factor evaluated against ground truth. Data sensitivity, workload criticality and attachment/assignment are demonstrated by scenario analysis, not validated; their multipliers are design choices, and the collectors do not yet gather resource tags or role assignments. Compensating controls beyond network rules, and evidence of active use, need runtime telemetry (activity logs, traffic) and are future work (D097-D098).
