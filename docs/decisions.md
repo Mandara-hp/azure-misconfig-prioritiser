@@ -459,3 +459,14 @@ C1 stnohttps tagged environment=production and dataClassification=confidential: 
 C2 nsg-ssh marked attached: its 7.2 score rises from 6 to 12.
 C3 lab-role-wildcard marked assigned: its 5.4 score rises from 3 to 6.
 C4 in each scenario every other ranked row keeps its score.
+
+## D098 | 2026-11-06 | Scenario analysis outcome for the contextual factors (D097)
+Run: tools/scenarios.py on the frozen combined snapshot (results/combined/20261025T155533Z), azprio 0.3.0; outputs results/scenarios/context_scenarios.csv and context_scenarios_check.txt. No Azure access.
+Outcome against the predictions registered in D097 (tag context-protocol-v1):
+- C0 PASS: with no overlays the 18-row ranked list is identical in order, scores and reasons to the frozen list.
+- C1 PASS: stnohttps 9.3.4 rises from 2 to 4.5 (list position 15 to 12).
+- C2 PASS: nsg-ssh 7.2 rises from 6 to 12 (position 8 to 1, tied at score 12 with the two highest storage findings).
+- C3 PASS: lab-role-wildcard 5.4 rises from 3 to 6 (position 14 to 6).
+- C4 PASS: in each scenario every other row keeps its score.
+Interpretation: the contextual factors change prioritisation as specified and leave the evaluated results untouched. This verifies the model's behaviour; it does not validate the multiplier values, which remain a design choice (D097, point 2). A consequence of setting business factors below reachability factors: a production, confidential account without HTTPS enforcement (4.5) still ranks below an unattached Internet SSH rule (6).
+Collection of resource tags and role assignments is not implemented in the collectors, because the lab was removed (milestone 10) and new collection code could not be tested against Azure; the scorer reads these fields when present in a snapshot. Recorded as future work.

@@ -1,0 +1,8 @@
+C0 identical to frozen ranked list (18 rows): PASS
+C1 stnohttps 9.3.4: 2 -> 4.5 (predicted 2 -> 4.5): PASS
+   list position 15 -> 12 of 18
+C2 nsg-ssh 7.2: 6 -> 12 (predicted 6 -> 12): PASS
+   list position 8 -> 1 of 18
+C3 lab-role-wildcard 5.4: 3 -> 6 (predicted 3 -> 6): PASS
+   list position 14 -> 6 of 18
+C4 every other row keeps its score in C1-C3: PASS

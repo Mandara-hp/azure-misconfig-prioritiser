@@ -1,0 +1,73 @@
+scenario,overlay,rank,score,account,rule_id,reason
+C0,none,1,12,stpubanon,9.3.8,impact 3 x exploitability 2 x context 2
+C0,none,1,12,stpubkey,9.3.1.3,impact 3 x exploitability 2 x context 2
+C0,none,3,8,stpubanon,9.3.2.2,impact 2 x exploitability 2 x context 2
+C0,none,3,8,stpubhttp,9.3.2.2,impact 2 x exploitability 2 x context 2
+C0,none,3,8,stpubkey,9.3.2.2,impact 2 x exploitability 2 x context 2
+C0,none,6,6,nsg-rdp,7.1,impact 3 x exploitability 2 x context 1
+C0,none,6,6,nsg-rdprange,7.1,impact 3 x exploitability 2 x context 1
+C0,none,6,6,nsg-ssh,7.2,impact 3 x exploitability 2 x context 1
+C0,none,6,6,nsg-sshmulti,7.2,impact 3 x exploitability 2 x context 1
+C0,none,6,6,stanon,9.3.8,impact 3 x exploitability 2 x context 1
+C0,none,6,6,stsharedkey,9.3.1.3,impact 3 x exploitability 2 x context 1
+C0,none,12,4,stpubhttp,9.3.4,impact 2 x exploitability 1 x context 2
+C0,none,12,4,stpubnet,9.3.2.2,impact 2 x exploitability 2 x context 1
+C0,none,14,3,lab-role-wildcard,5.4,impact 3 x exploitability 1 x context 1
+C0,none,15,2,stnohttps,9.3.4,impact 2 x exploitability 1 x context 1
+C0,none,15,2,stnosoft,9.2.1,impact 2 x exploitability 1 x context 1
+C0,none,15,2,sttls,9.3.6,impact 2 x exploitability 1 x context 1
+C0,none,15,2,stxtenant,9.3.7,impact 2 x exploitability 1 x context 1
+C1,stnohttps tagged production + confidential,1,12,stpubanon,9.3.8,impact 3 x exploitability 2 x context 2
+C1,stnohttps tagged production + confidential,1,12,stpubkey,9.3.1.3,impact 3 x exploitability 2 x context 2
+C1,stnohttps tagged production + confidential,3,8,stpubanon,9.3.2.2,impact 2 x exploitability 2 x context 2
+C1,stnohttps tagged production + confidential,3,8,stpubhttp,9.3.2.2,impact 2 x exploitability 2 x context 2
+C1,stnohttps tagged production + confidential,3,8,stpubkey,9.3.2.2,impact 2 x exploitability 2 x context 2
+C1,stnohttps tagged production + confidential,6,6,nsg-rdp,7.1,impact 3 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,6,6,nsg-rdprange,7.1,impact 3 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,6,6,nsg-ssh,7.2,impact 3 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,6,6,nsg-sshmulti,7.2,impact 3 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,6,6,stanon,9.3.8,impact 3 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,6,6,stsharedkey,9.3.1.3,impact 3 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,12,4.5,stnohttps,9.3.4,impact 2 x exploitability 1 x context 1 x business 2.25
+C1,stnohttps tagged production + confidential,13,4,stpubhttp,9.3.4,impact 2 x exploitability 1 x context 2
+C1,stnohttps tagged production + confidential,13,4,stpubnet,9.3.2.2,impact 2 x exploitability 2 x context 1
+C1,stnohttps tagged production + confidential,15,3,lab-role-wildcard,5.4,impact 3 x exploitability 1 x context 1
+C1,stnohttps tagged production + confidential,16,2,stnosoft,9.2.1,impact 2 x exploitability 1 x context 1
+C1,stnohttps tagged production + confidential,16,2,sttls,9.3.6,impact 2 x exploitability 1 x context 1
+C1,stnohttps tagged production + confidential,16,2,stxtenant,9.3.7,impact 2 x exploitability 1 x context 1
+C2,nsg-ssh attached,1,12,nsg-ssh,7.2,impact 3 x exploitability 2 x context 2
+C2,nsg-ssh attached,1,12,stpubanon,9.3.8,impact 3 x exploitability 2 x context 2
+C2,nsg-ssh attached,1,12,stpubkey,9.3.1.3,impact 3 x exploitability 2 x context 2
+C2,nsg-ssh attached,4,8,stpubanon,9.3.2.2,impact 2 x exploitability 2 x context 2
+C2,nsg-ssh attached,4,8,stpubhttp,9.3.2.2,impact 2 x exploitability 2 x context 2
+C2,nsg-ssh attached,4,8,stpubkey,9.3.2.2,impact 2 x exploitability 2 x context 2
+C2,nsg-ssh attached,7,6,nsg-rdp,7.1,impact 3 x exploitability 2 x context 1
+C2,nsg-ssh attached,7,6,nsg-rdprange,7.1,impact 3 x exploitability 2 x context 1
+C2,nsg-ssh attached,7,6,nsg-sshmulti,7.2,impact 3 x exploitability 2 x context 1
+C2,nsg-ssh attached,7,6,stanon,9.3.8,impact 3 x exploitability 2 x context 1
+C2,nsg-ssh attached,7,6,stsharedkey,9.3.1.3,impact 3 x exploitability 2 x context 1
+C2,nsg-ssh attached,12,4,stpubhttp,9.3.4,impact 2 x exploitability 1 x context 2
+C2,nsg-ssh attached,12,4,stpubnet,9.3.2.2,impact 2 x exploitability 2 x context 1
+C2,nsg-ssh attached,14,3,lab-role-wildcard,5.4,impact 3 x exploitability 1 x context 1
+C2,nsg-ssh attached,15,2,stnohttps,9.3.4,impact 2 x exploitability 1 x context 1
+C2,nsg-ssh attached,15,2,stnosoft,9.2.1,impact 2 x exploitability 1 x context 1
+C2,nsg-ssh attached,15,2,sttls,9.3.6,impact 2 x exploitability 1 x context 1
+C2,nsg-ssh attached,15,2,stxtenant,9.3.7,impact 2 x exploitability 1 x context 1
+C3,lab-role-wildcard assigned,1,12,stpubanon,9.3.8,impact 3 x exploitability 2 x context 2
+C3,lab-role-wildcard assigned,1,12,stpubkey,9.3.1.3,impact 3 x exploitability 2 x context 2
+C3,lab-role-wildcard assigned,3,8,stpubanon,9.3.2.2,impact 2 x exploitability 2 x context 2
+C3,lab-role-wildcard assigned,3,8,stpubhttp,9.3.2.2,impact 2 x exploitability 2 x context 2
+C3,lab-role-wildcard assigned,3,8,stpubkey,9.3.2.2,impact 2 x exploitability 2 x context 2
+C3,lab-role-wildcard assigned,6,6,lab-role-wildcard,5.4,impact 3 x exploitability 1 x context 2
+C3,lab-role-wildcard assigned,6,6,nsg-rdp,7.1,impact 3 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,6,6,nsg-rdprange,7.1,impact 3 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,6,6,nsg-ssh,7.2,impact 3 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,6,6,nsg-sshmulti,7.2,impact 3 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,6,6,stanon,9.3.8,impact 3 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,6,6,stsharedkey,9.3.1.3,impact 3 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,13,4,stpubhttp,9.3.4,impact 2 x exploitability 1 x context 2
+C3,lab-role-wildcard assigned,13,4,stpubnet,9.3.2.2,impact 2 x exploitability 2 x context 1
+C3,lab-role-wildcard assigned,15,2,stnohttps,9.3.4,impact 2 x exploitability 1 x context 1
+C3,lab-role-wildcard assigned,15,2,stnosoft,9.2.1,impact 2 x exploitability 1 x context 1
+C3,lab-role-wildcard assigned,15,2,sttls,9.3.6,impact 2 x exploitability 1 x context 1
+C3,lab-role-wildcard assigned,15,2,stxtenant,9.3.7,impact 2 x exploitability 1 x context 1
