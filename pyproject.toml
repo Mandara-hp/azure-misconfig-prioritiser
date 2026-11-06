@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "azprio"
-version = "0.2.0"
+version = "0.3.0"
 description = "Detection and risk-prioritisation of Azure misconfigurations mapped to CIS Microsoft Azure Foundations Benchmark v6.0.0"
 requires-python = ">=3.12"
 dependencies = [

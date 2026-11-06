@@ -1,4 +1,5 @@
-"""Risk scoring for CIS findings: storage model (decision D048) and network/IAM weights (decision D091).
+"""Risk scoring for CIS findings: storage model (decision D048) and network/IAM weights (decision D091),
+plus optional contextual factors (decision D097).
 
 risk = impact x exploitability x context
 - context = multiplier for a network-dependent finding on an internet-reachable account;
@@ -48,6 +49,35 @@ class ScoredFinding:
     rationale: str
 
 
+# Additional contextual factors (decision D097). Each is neutral (x1) when its field is absent,
+# so every result produced before azprio 0.3.0 is unchanged.
+BUSINESS_MULTIPLIER = 1.5
+ATTACHMENT_MULTIPLIER = 2
+SENSITIVE_CLASSES = {"confidential", "restricted"}
+ATTACHMENT_RULES = {"7.1": "attached", "7.2": "attached", "5.4": "assigned"}
+
+
+def business_factor(obj: dict) -> float:
+    """x1.5 for sensitive data and x1.5 for a production workload, read from resource tags."""
+    tags = {str(k).lower(): str(v).lower() for k, v in (obj.get("tags") or {}).items()}
+    factor = 1
+    if tags.get("dataclassification") in SENSITIVE_CLASSES:
+        factor *= BUSINESS_MULTIPLIER
+    if tags.get("environment") == "production":
+        factor *= BUSINESS_MULTIPLIER
+    return factor
+
+
+def attachment_factor(obj: dict, rule_id: str) -> float:
+    """x2 when an NSG is attached (7.1, 7.2) or a custom role is assigned (5.4)."""
+    field = ATTACHMENT_RULES.get(rule_id)
+    return ATTACHMENT_MULTIPLIER if field and (obj.get(field) or 0) > 0 else 1
+
+
+def _business_note(factor: float) -> str:
+    return "" if factor == 1 else f" x business {factor:g}"
+
+
 def is_reachable(account: dict) -> bool:
     props = account.get("properties") or {}
     pna = str(props.get("publicNetworkAccess") or "").lower()
@@ -80,8 +110,11 @@ def score_findings(
             context = multiplier
         elif f.rule_id == REACH_RULE and any(weights[r].network_dependent for r in others):
             context = multiplier
+        business = business_factor(accounts[f.account])
         score = w.impact * w.exploitability * context
-        rationale = f"impact {w.impact} x exploitability {w.exploitability} x context {context}"
+        if business != 1:
+            score *= business
+        rationale = f"impact {w.impact} x exploitability {w.exploitability} x context {context}" + _business_note(business)
         scored.append(ScoredFinding(f.account, f.rule_id, score, reachable, rationale))
     return sorted(scored, key=lambda s: (-s.score, s.account, s.rule_id))
 
@@ -96,8 +129,8 @@ def competition_ranks(scores: list[float]) -> list[int]:
     return ranks
 
 
-# Network/IAM extension weights (decision D091), same scale as D048. Context is fixed at 1:
-# lab NSGs are unattached and custom roles unassigned; attachment/assignment-aware context is future work.
+# Network/IAM extension weights (decision D091), same scale as D048. Context defaults to 1
+# (lab NSGs unattached, custom roles unassigned); attachment and assignment factors added in D097.
 EXT_WEIGHTS: dict[str, Weight] = {
     "7.1": Weight(3, 2, False),  # RDP from the Internet: remote administrative access; T1021.001
     "7.2": Weight(3, 2, False),  # SSH from the Internet: remote administrative access; T1021.004
@@ -109,15 +142,27 @@ def _rank_order(s: ScoredFinding) -> tuple:
     return (-s.score, s.account, s.rule_id)
 
 
-def score_ext(findings: list[Finding], weights: dict[str, Weight] = EXT_WEIGHTS) -> list[ScoredFinding]:
-    """Score network/IAM FAIL findings (context 1) and return them highest risk first."""
+def score_ext(findings: list[Finding], weights: dict[str, Weight] = EXT_WEIGHTS,
+              objects: list[dict] | None = None) -> list[ScoredFinding]:
+    """Score network/IAM FAIL findings and return them highest risk first.
+
+    Without objects, context is 1 (D091). With objects, attachment/assignment and business
+    tags are applied (D097); an absent field leaves its factor at 1.
+    """
+    by_name = {o["logical_name"]: o for o in objects or []}
     scored = []
     for f in findings:
         if f.status != FAIL:
             continue
         w = weights[f.rule_id]
-        rationale = f"impact {w.impact} x exploitability {w.exploitability} x context 1"
-        scored.append(ScoredFinding(f.account, f.rule_id, w.impact * w.exploitability, False, rationale))
+        obj = by_name.get(f.account, {})
+        context = attachment_factor(obj, f.rule_id)
+        business = business_factor(obj)
+        score = w.impact * w.exploitability * context
+        if business != 1:
+            score *= business
+        rationale = f"impact {w.impact} x exploitability {w.exploitability} x context {context}" + _business_note(business)
+        scored.append(ScoredFinding(f.account, f.rule_id, score, context > 1, rationale))
     return sorted(scored, key=_rank_order)
 
 
