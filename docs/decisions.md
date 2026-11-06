@@ -440,3 +440,22 @@ Outputs checked: no subscription or tenant ID. Copied to results/remediation/. F
 tools/teardown.py --execute (dry run first: 16 resources, 3 lab roles with 0 assignments, 1 deployment record). Deleted lab-role-wildcard, lab-role-storagewild, lab-role-readonly, subscription deployment record lab-ext-iam-v1, and resource group rg-misconfig-lab.
 Verification: resource group not found; deployment records none; independent check: 0 lab custom roles, 0 resource groups, 0 resources in the subscription.
 Before deletion: final state exported and backed up (D093), environment re-verified 90/90 (D090), screenshots and a screen recording of a live scan kept outside the repository (no identifiers), remediation demonstration completed (D095). Total cost under GBP 0.01. Rebuild possible from lab/*.bicep.
+
+## D097 | 2026-11-06 | Pre-registration: additional contextual factors in response to supervisor feedback
+Feedback (2026-11-06): the context factor considers internet exposure only, so the model is exposure-adjusted rather than fully contextual; other relevant context includes privileged access, production workload, compensating controls, active use, authentication, public accessibility and sensitive data.
+Response:
+1. The evaluated model is described as exposure-adjusted. Exposure is the only contextual factor evaluated against ground truth, because it is observable from resource configuration alone and the lab deliberately held no data, workloads or principals (ethics, D064).
+2. The scoring model is extended (azprio 0.3.0) with four optional factors read from the snapshot, each neutral (x1) when absent so that every frozen result is unchanged:
+   - data sensitivity: tag dataClassification = confidential or restricted, x1.5 (all rules);
+   - workload criticality: tag environment = production, x1.5 (all rules);
+   - NSG attachment: NSG associated with a subnet or network interface, x2 (7.1, 7.2): an attached rule exposes a live host;
+   - role assignment: custom role assigned to at least one principal, x2 (5.4): the permissions become effective.
+   Business factors (x1.5) are set below the reachability factors (x2) because they change the consequence, not whether an attack is possible.
+3. Authentication enforcement is already represented by CIS 9.3.1.3 (Shared Key access) as a finding. Compensating controls beyond network rules and active use require runtime telemetry (activity logs, traffic, data discovery), outside the scope of a configuration scanner; recorded as future work.
+4. The new factors are demonstrated by scenario analysis on the frozen combined snapshot (results/combined/20261025T155533Z); this shows the model's behaviour and is not an empirical validation.
+Predictions (scenario analysis, azprio 0.3.0):
+C0 no context overlays: ranked list identical in order and scores to results/combined/20261025T155533Z_azprio_ranked.csv.
+C1 stnohttps tagged environment=production and dataClassification=confidential: its 9.3.4 score rises from 2 to 4.5.
+C2 nsg-ssh marked attached: its 7.2 score rises from 6 to 12.
+C3 lab-role-wildcard marked assigned: its 5.4 score rises from 3 to 6.
+C4 in each scenario every other ranked row keeps its score.

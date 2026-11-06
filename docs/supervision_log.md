@@ -11,5 +11,6 @@ Student: Mandara Hassan Puttaswamy (17024266) | Supervisor: Dr Hadis Chatrabgoun
 | 2026-10-30 | Email (student) | Progress update on the test environment, the Python tool and the planned evaluation against Prowler and Defender for Cloud. | None | Email |
 | 2026-10-30 | Email (supervisor) | Acknowledged the update. | Next meeting 2026-11-13. | Email |
 | 2026-11-03 | Teams (student) | Sent written progress update 1 (PDF): test environment and its 12 seeded misconfigurations, tool design, risk scoring, ethics safeguards, portal screenshots; invited suggestions and feedback. | Await supervisor feedback; update 2 (evaluation) to follow. | Teams message |
+| 2026-11-06 | Teams (supervisor) | Feedback on progress update 1: project technically credible with clear practical application; context model limited to internet exposure (exposure-adjusted rather than fully contextual); validity, reliability and superiority of the ranking not yet established in the update. | Add contextual dimensions or justify exposure as the sole factor (D097); address validity, reliability and comparison in update 2. | Teams message |
 
 Add a row for every meeting or email exchange. Record dates from the original emails; do not reconstruct them from memory.
