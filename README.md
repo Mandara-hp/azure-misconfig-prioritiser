@@ -10,7 +10,7 @@ The project builds a small Azure lab with deliberately seeded misconfigurations 
 ## Start here
 
 - **Results:** summarised under *Results* below; every number links to a committed results file.
-- **Check them yourself, without Azure:** `python -m pytest -q` (79 tests) and `python tools/check_frozen.py` (re-scores every frozen run; expect `ALL MATCH`).
+- **Check them yourself, without Azure:** `python -m pytest -q` (86 tests) and `python tools/check_frozen.py` (re-scores every frozen run; expect `ALL MATCH`).
 - **How and when each decision was made:** `docs/decisions.md` (dated decision log), `docs/milestones.md`, `docs/supervision_log.md`.
 - **The Azure test environment was deleted on 2 November 2026** after the evaluation (credit expiry); it can be rebuilt from `lab/*.bicep` (see *Reproducing*).
 
@@ -166,3 +166,11 @@ Ethics approval P196836 (5 October 2026), Low Risk (own Azure subscription, dumm
 - For ethical reasons the network/IAM objects were never live: NSGs unattached and custom role definitions never assigned (D064); role assignments are future work.
 - Comparators ran in default configurations (Prowler 5.44.0; Defender for Cloud free foundational CSPM); other versions or paid tiers may differ.
 - Internet exposure is the only contextual factor evaluated against ground truth. Data sensitivity, workload criticality and attachment/assignment are demonstrated by scenario analysis, not validated; their multipliers are design choices, and the collectors do not yet gather resource tags or role assignments. Compensating controls beyond network rules, and evidence of active use, need runtime telemetry (activity logs, traffic) and are future work (D097-D098).
+
+## Licensing and third-party resources
+
+- azprio's own code was written for this project and is shared for assessment and review.
+- Prowler 5.44.0 (Apache License 2.0) and Microsoft Defender for Cloud were used only as comparators; neither is redistributed here.
+- The Azure SDK for Python is used under the MIT License and installed from PyPI, not included in this repository.
+- CIS Microsoft Azure Foundations Benchmark content is not redistributed: control numbers and titles are cited and requirements paraphrased.
+- Raw scanner outputs contain subscription identifiers and are deliberately not included; only redacted results are published.
